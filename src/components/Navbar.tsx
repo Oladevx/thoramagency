@@ -17,9 +17,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "About", href: "/about" },
-    { label: "Case Studies", href: "/case-studies" },
+    { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 

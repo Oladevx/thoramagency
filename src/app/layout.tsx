@@ -3,6 +3,7 @@ import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { AuthProvider } from "@/context/AuthContext";
 
 const outfit = Outfit({
@@ -61,6 +62,7 @@ export default function RootLayout({
           <Navbar />
           <div className="flex-grow">{children}</div>
           <Footer />
+          <FloatingWhatsApp />
         </AuthProvider>
       </body>
     </html>

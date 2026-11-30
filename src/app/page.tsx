@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import ServicesSection from "@/components/ServicesSection";
 import WhoWeWorkWith from "@/components/WhoWeWorkWith";
 import SelectedWork from "@/components/SelectedWork";
+import PackagesSection from "@/components/PackagesSection";
 import ProcessSection from "@/components/ProcessSection";
 import WhyUsSection from "@/components/WhyUsSection";
 import ContactSection from "@/components/ContactSection";
@@ -13,6 +14,7 @@ export default function Home() {
       <ServicesSection />
       <WhoWeWorkWith />
       <SelectedWork />
+      <PackagesSection />
       <ProcessSection />
       <WhyUsSection />
       <ContactSection />
