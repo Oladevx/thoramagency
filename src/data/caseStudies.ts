@@ -54,7 +54,7 @@ export const caseStudiesData: CaseStudy[] = [
       "Interactive timetable scheduling engine & school fleet transportation tracker",
       "WhatsApp Cloud API & SMS automated parent notification gateway with QR verification",
     ],
-    tech: ["Next.js 14", "TypeScript", "Node.js", "PostgreSQL", "Paystack API", "Tailwind CSS", "Docker"],
+    tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Paystack API", "Tailwind CSS", "Docker"],
     testimonial: {
       quote:
         "EduThoramOS transformed our school operations. What used to take our teachers two weeks of spreadsheet stress during end-of-term exams is now computed in seconds, and our fee collections are fully automated.",
@@ -92,7 +92,7 @@ export const caseStudiesData: CaseStudy[] = [
       "Relational PostgreSQL database tracking properties, transactions, and partner commissions",
       "Inspection calendar and lead-to-agent round-robin task assignment engine",
     ],
-    tech: ["Next.js 14", "TypeScript", "Google Places API", "PostgreSQL", "Node.js", "Tailwind CSS", "Docker"],
+    tech: ["Next.js", "TypeScript", "Google Places API", "PostgreSQL", "Node.js", "Tailwind CSS", "Docker"],
     testimonial: {
       quote:
         "ScaleWealth Estate gave our sales agents and partners immense leverage. The automated lead discovery and deal pipeline tracking transformed our monthly close rate.",
@@ -130,7 +130,7 @@ export const caseStudiesData: CaseStudy[] = [
       "Automated lead prioritization engine with hot-lead scoring algorithms",
       "Team Performance Command with counselor outreach logs and bottleneck detection",
     ],
-    tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "PostgreSQL", "Node.js", "Cloudflare"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Node.js", "Cloudflare"],
     testimonial: {
       quote:
         "D-Wealth CRM gave our agency complete operational clarity. We track every student application and counselor action in real time with zero dropped leads.",
@@ -183,6 +183,8 @@ export const caseStudiesData: CaseStudy[] = [
     client: "Nissie Ideal Shelters",
     industry: "Real Estate & Lead Infrastructure",
     category: "web",
+    image: "/case-studies/nissie-shelters.png",
+    gallery: ["/case-studies/nissie-shelters.png"],
     summary:
       "Architected a luxury real estate marketing platform that automates property buyer inquiries, routes leads to sales agents within 2 seconds via WhatsApp, and syncs directly into centralized CRM pipelines.",
     challenge:
@@ -201,7 +203,7 @@ export const caseStudiesData: CaseStudy[] = [
       "Custom lead intake pipeline with agent round-robin assignment logic",
       "Real-time analytics tracking property engagement, downloads, and inquiry sources",
     ],
-    tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "Vercel Edge Network", "PostgreSQL"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "Vercel Edge Network", "PostgreSQL"],
     testimonial: {
       quote:
         "Before Thoram Group rebuilt our platform, leads were slipping through the cracks. Now, every buyer inquiry is instantly delivered to our sales reps' WhatsApp with full property context.",
