@@ -1,8 +1,21 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ShieldCheck, Layers, Clock, HeartHandshake, Globe2, ArrowRight, CheckCircle2, Zap } from "lucide-react";
+import type { Metadata } from "next";
+import { ShieldCheck, Layers, Clock, HeartHandshake, Globe2, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { getWhatsAppUrl } from "@/lib/lead";
+
+export const metadata: Metadata = {
+  title: "About Thoram Group — Product Engineering Studio",
+  description:
+    "Built in Africa, working globally. Learn how Thoram Group partners with founders and enterprises to ship reliable software with 100% client IP ownership.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Thoram Group — Product Engineering Studio",
+    description:
+      "100% client IP ownership, 24h proposal SLA, and disciplined weekly engineering sprints.",
+    url: "/about",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "About Thoram Group" }],
+  },
+};
 
 export default function AboutPage() {
   const principles = [
@@ -29,13 +42,13 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="py-24 sm:py-32">
+    <div className="py-28 sm:py-32">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Page Header */}
         <div className="max-w-3xl mb-20">
           <div className="pill-badge mb-3">About Thoram Group</div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-900 mb-6">
-            Product Engineering &{" "}
+            Product Engineering &amp;{" "}
             <span className="text-orange-600">Technology Studio.</span>
           </h1>
           <p className="text-lg text-zinc-600 leading-relaxed max-w-2xl">
@@ -57,7 +70,7 @@ export default function AboutPage() {
                 <strong className="text-zinc-900">Thoram Group was built to be the bridge.</strong> We are the technology partner businesses call when software becomes critical to how they operate, serve customers, or scale.
               </p>
               <p>
-                Whether it's building multi-campus school management portals, native mobile apps with tens of thousands of active users, or automated real estate and fintech payment rails, we turn complex problems into reliable digital products.
+                Whether it&apos;s building multi-campus school management portals, native mobile apps with tens of thousands of active users, or automated real estate and fintech payment rails, we turn complex problems into reliable digital products.
               </p>
             </div>
           </div>
@@ -76,7 +89,7 @@ export default function AboutPage() {
                 <div className="text-xs text-zinc-500 mt-1">Client IP Ownership</div>
               </div>
               <div className="p-4 rounded-xl bg-white border border-zinc-200/70">
-                <div className="text-2xl font-bold text-zinc-900 font-mono">48h</div>
+                <div className="text-2xl font-bold text-zinc-900 font-mono">24h</div>
                 <div className="text-xs text-zinc-500 mt-1">Proposal SLA</div>
               </div>
             </div>
@@ -122,7 +135,7 @@ export default function AboutPage() {
             Have a product worth building?
           </h2>
           <p className="text-zinc-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-            Tell us what you're trying to build, fix, or automate. We'll assess the problem, tell you what it will take, what it should cost, and give you a clear path forward.
+            Tell us what you&apos;re trying to build, fix, or automate. We&apos;ll assess the problem, tell you what it will take, what it should cost, and give you a clear path forward.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link href="/contact" className="btn-solid text-sm">
@@ -130,7 +143,7 @@ export default function AboutPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://wa.me/2349067914511?text=Hello%20Thoram%20Group,%20I%20have%20a%20project%20I%20would%20like%20to%20discuss."
+              href={getWhatsAppUrl("Hello Thoram Group, I have a project I would like to discuss.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost text-sm"
