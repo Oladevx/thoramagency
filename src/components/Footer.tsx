@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { MessageCircle, Mail } from "lucide-react";
+import { MessageCircle, Mail, Github, Globe } from "lucide-react";
+import { getWhatsAppUrl, WHATSAPP_DISPLAY } from "@/lib/lead";
 
 export default function Footer() {
   const quickLinks = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Case Studies", href: "/case-studies" },
+    { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -19,7 +21,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-zinc-900/[0.08] bg-zinc-50/60 py-14 px-5 sm:px-8">
+    <footer className="border-t border-zinc-900/[0.08] bg-zinc-50/60 py-14 pb-24 sm:pb-14 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-zinc-900/[0.06]">
           <div className="md:col-span-5 space-y-4">
@@ -37,6 +39,29 @@ export default function Footer() {
             <p className="text-sm text-zinc-500 max-w-sm leading-relaxed">
               A product studio and technology consulting firm partnering with ambitious teams to design, engineer, and scale digital platforms.
             </p>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <a
+                href="https://github.com/Oladevx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Thoram Group on GitHub"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-mono text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://x.com/oladevvx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Thoram Group on X"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-mono text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>X / @oladevvx</span>
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-2 space-y-3">
@@ -76,13 +101,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-zinc-500">
               <li>
                 <a
-                  href="https://wa.me/2349067914511?text=Hello%20Thoram%20Group,"
+                  href={getWhatsAppUrl("Hello Thoram Group,")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-emerald-700 hover:text-emerald-600 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>+234 906 791 4511</span>
+                  <span>{WHATSAPP_DISPLAY}</span>
                 </a>
               </li>
               <li>
@@ -98,7 +123,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div>© {new Date().getFullYear()} Thoram Group. All rights reserved.</div>
           <div>Lagos, Nigeria · Working Globally</div>
         </div>

@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { getWhatsAppUrl } from "@/lib/lead";
+
 const stats = [
   {
     index: "01 · OWNERSHIP",
@@ -32,15 +34,15 @@ const stats = [
   },
   {
     index: "04 · SLA SPEED",
-    value: "48h",
-    label: "Transparent, scoped proposal turnaround",
+    value: "24h",
+    label: "Guaranteed scoped proposal turnaround",
   },
 ];
 
 const softwarePreviews = [
   {
     id: "eduthoram",
-    label: "🎓 EduThoramOS (School Portal)",
+    label: "🎓 EduThoramOS",
     badge: "12,000+ Students Managed",
     category: "Institutional School Management",
     headline: "Automated Paystack Tuition & 30-Second Continuous Assessment Report Cards",
@@ -52,7 +54,7 @@ const softwarePreviews = [
   },
   {
     id: "scalewealth",
-    label: "🏠 ScaleWealth (Real Estate CRM)",
+    label: "🏠 ScaleWealth CRM",
     badge: "₦800M+ Pipeline Tracked",
     category: "PropTech & Brokerage Operations",
     headline: "Multi-Stage Deal Pipeline, Google Places Sourcing & Inspection Dispatch",
@@ -64,7 +66,7 @@ const softwarePreviews = [
   },
   {
     id: "manna",
-    label: "📱 Manna (Ministry Mobile App)",
+    label: "📱 Manna Mobile",
     badge: "15,000+ Study Sessions",
     category: "Flutter iOS & Android Mobile App",
     headline: "Native Mobile Experience with Offline Audio Sermons & Daily Devotionals",
@@ -76,14 +78,14 @@ const softwarePreviews = [
   },
   {
     id: "dwealth",
-    label: "✈️ D-Wealth (Admissions CRM)",
+    label: "✈️ D-Wealth CRM",
     badge: "500+ Applications Processed",
     category: "Education & Travel Agency CRM",
     headline: "Counselor Pipeline Command & Visa Application Milestone Tracker",
     image: "/case-studies/dwealth-dashboard.png",
     demoUrl: "https://dgncrm.com",
     demoText: "Launch Live CRM Demo",
-    productLink: "/products/proptech-crm",
+    productLink: "/products/admissions-crm",
     features: ["Document Expiry Reminders", "Counselor Task Round-Robin", "Real-Time Application Status"],
   },
 ];
@@ -92,8 +94,8 @@ const clients = [
   { name: "EduThoram", category: "School Portal" },
   { name: "Manna Bible", category: "Mobile App" },
   { name: "Nissie Shelters", category: "Real Estate CRM" },
-  { name: "Scale Wealth", category: "Fintech Rails" },
-  { name: "DWealth Global", category: "Asset Platform" },
+  { name: "Scale Wealth", category: "PropTech CRM" },
+  { name: "DWealth Global", category: "Admissions CRM" },
 ];
 
 export default function Hero() {
@@ -164,7 +166,7 @@ export default function Hero() {
           </Link>
 
           <a
-            href="https://wa.me/2348060519424?text=Hi%20Thoram%20Group%2C%20I%20would%20like%20to%20discuss%20a%20project%20for%20my%20business."
+            href={getWhatsAppUrl("Hi Thoram Group, I would like to discuss a project for my business.")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost text-sm font-semibold py-3.5 px-5 flex items-center justify-center gap-2 text-zinc-700 hover:bg-zinc-100"
@@ -182,26 +184,27 @@ export default function Hero() {
           className="mb-16 rounded-3xl bg-white border border-zinc-900/[0.08] shadow-xl overflow-hidden"
         >
           {/* Top Window Control Bar & Tab Switcher */}
-          <div className="bg-zinc-100/90 border-b border-zinc-200/80 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="bg-zinc-100/90 border-b border-zinc-200/80 px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* macOS Chrome Dots + Title */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-rose-400 border border-rose-500/40" />
                 <span className="w-3 h-3 rounded-full bg-amber-400 border border-amber-500/40" />
                 <span className="w-3 h-3 rounded-full bg-emerald-400 border border-emerald-500/40" />
               </div>
-              <span className="text-xs font-mono text-zinc-500 font-medium">
+              <span className="text-xs font-mono text-zinc-500 font-medium whitespace-nowrap">
                 Live Software Architecture View
               </span>
             </div>
 
             {/* Tab Buttons */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
               {softwarePreviews.map((p) => (
                 <button
+                  type="button"
                   key={p.id}
                   onClick={() => setActivePreview(p)}
-                  className={`text-xs font-mono font-semibold px-3 py-1.5 rounded-lg transition-all ${
+                  className={`text-xs font-mono font-semibold px-3 py-1.5 rounded-lg transition-all whitespace-nowrap shrink-0 ${
                     activePreview.id === p.id
                       ? "bg-zinc-900 text-white shadow-xs"
                       : "bg-white text-zinc-600 hover:bg-zinc-200/80 border border-zinc-200"
@@ -237,15 +240,25 @@ export default function Hero() {
 
               {/* Action Buttons */}
               <div className="pt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href={activePreview.demoUrl}
-                  target={activePreview.demoUrl.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="btn-solid py-2.5 px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-md shadow-orange-600/15"
-                >
-                  <span>{activePreview.demoText}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                {activePreview.demoUrl.startsWith("http") ? (
+                  <a
+                    href={activePreview.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-solid py-2.5 px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-md shadow-orange-600/15"
+                  >
+                    <span>{activePreview.demoText}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href={activePreview.demoUrl}
+                    className="btn-solid py-2.5 px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-md shadow-orange-600/15"
+                  >
+                    <span>{activePreview.demoText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
 
                 <Link
                   href={activePreview.productLink}

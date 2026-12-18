@@ -11,13 +11,16 @@ import {
   MessageCircle,
 } from "lucide-react";
 import Link from "next/link";
+import { getWhatsAppUrl } from "@/lib/lead";
 
 const packages = [
   {
     id: "turnkey-engine",
-    badge: "Fastest Time to Value",
+    badge: "Fastest Launch",
     badgeColor: "bg-orange-500/10 text-orange-700 border-orange-500/20",
     name: "Turnkey Business Engine",
+    priceRange: "From ₦1.5M / $1,000",
+    priceNote: "Fixed turnkey deployment · < ₦3M tier",
     subtitle: "Launch a battle-tested industry portal in 7 to 10 days.",
     idealFor: "Schools, Real Estate, Clinics, Hotels & Short-Lets",
     deliverables: [
@@ -28,36 +31,40 @@ const packages = [
       "Multi-role staff permission controls & executive reporting",
       "Complete staff onboarding walkthrough & live handover",
     ],
-    timeline: "7 – 10 Days Delivery",
-    ctaText: "Deploy Turnkey System",
-    ctaLink: "/products",
+    timeline: "7–10 Days",
+    ctaText: "Scope Turnkey System",
+    ctaLink: "/contact?package=turnkey",
     popular: true,
   },
   {
     id: "custom-platform",
-    badge: "100% Bespoke Engineering",
+    badge: "Bespoke Build",
     badgeColor: "bg-blue-500/10 text-blue-700 border-blue-500/20",
     name: "Bespoke Web & Portal Build",
+    priceRange: "From ₦3M / $2,000",
+    priceNote: "Milestone-based · ₦3M – ₦10M tier",
     subtitle: "Custom-architected software tailored to your exact workflow.",
     idealFor: "Corporate Brands, FinTech, B2B Services & E-Commerce",
     deliverables: [
-      "Custom Next.js 14 web application & sub-second page performance",
+      "Custom Next.js & TypeScript web application with sub-second speed",
       "Bespoke database schema (PostgreSQL) tailored to your operations",
       "Interactive client login, self-service portals & document generation",
       "Seamless integration with your existing CRM & communications stack",
       "High-converting visual design, responsive mobile UX & SEO architecture",
       "100% Client Source Code, IP & repository ownership handover",
     ],
-    timeline: "10 – 14 Days Delivery",
+    timeline: "10–14 Days",
     ctaText: "Scope Custom Platform",
     ctaLink: "/contact?package=custom-web",
     popular: false,
   },
   {
     id: "mobile-ai",
-    badge: "Mobile & Automation Flagship",
+    badge: "Mobile & AI",
     badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
     name: "Mobile App & AI Automation",
+    priceRange: "From ₦6M / $4,000",
+    priceNote: "Full iOS, Android & AI · ₦6M+ tier",
     subtitle: "Native iOS & Android app + 24/7 AI conversational agent.",
     idealFor: "Ministries, Consumer Brands, Booking Engines & Logistics",
     deliverables: [
@@ -68,7 +75,7 @@ const packages = [
       "Complete handling of Apple App Store & Google Play publishing",
       "Dedicated monitoring & SLA technical support coverage",
     ],
-    timeline: "14 – 21 Days Delivery",
+    timeline: "14–21 Days",
     ctaText: "Build Mobile & AI App",
     ctaLink: "/contact?package=mobile-ai",
     popular: false,
@@ -111,21 +118,21 @@ export default function PackagesSection() {
             >
               {/* Popular Tag */}
               {pkg.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[11px] font-mono font-bold px-3 py-1 rounded-full shadow-md">
-                  MOST POPULAR FOR FASTER LAUNCH
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-orange-600 text-white text-[11px] font-mono font-bold px-3.5 py-1 rounded-full shadow-md">
+                  MOST POPULAR FOR FAST LAUNCH
                 </div>
               )}
 
               <div className="space-y-6">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${pkg.badgeColor}`}
+                    className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${pkg.badgeColor}`}
                   >
                     {pkg.badge}
                   </span>
 
-                  <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1 font-medium">
-                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1 font-medium whitespace-nowrap">
+                    <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{pkg.timeline}</span>
                   </span>
                 </div>
@@ -135,6 +142,15 @@ export default function PackagesSection() {
                   <p className="text-xs text-orange-600 font-semibold mt-1">
                     Ideal For: {pkg.idealFor}
                   </p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                  <div className="text-xl font-bold text-zinc-900 font-mono tracking-tight">
+                    {pkg.priceRange}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    {pkg.priceNote}
+                  </div>
                 </div>
 
                 <p className="text-sm text-zinc-600 leading-relaxed">{pkg.subtitle}</p>
@@ -168,9 +184,9 @@ export default function PackagesSection() {
                 </Link>
 
                 <a
-                  href={`https://wa.me/2348060519424?text=${encodeURIComponent(
+                  href={getWhatsAppUrl(
                     `Hi Thoram Group, I would like to get a scoped quote for the ${pkg.name}.`
-                  )}`}
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 px-4 rounded-xl text-[11px] font-mono text-zinc-600 hover:text-zinc-900 border border-zinc-200 hover:border-zinc-300 flex items-center justify-center gap-1.5 transition-colors"

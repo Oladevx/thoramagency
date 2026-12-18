@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Mail, Send, CheckCircle2, ArrowRight, Clock, ShieldCheck, Phone } from "lucide-react";
-import { submitLeadAndDispatch } from "@/lib/lead";
+import { MessageCircle, Mail, Send, CheckCircle2, ArrowRight, Clock, ShieldCheck } from "lucide-react";
+import { submitLeadAndDispatch, getWhatsAppUrl, WHATSAPP_DISPLAY } from "@/lib/lead";
 
 export default function ContactSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -57,7 +57,7 @@ export default function ContactSection() {
             <div className="pt-4 space-y-3">
               {/* WhatsApp Direct */}
               <a
-                href="https://wa.me/2349067914511?text=Hello%20Thoram%20Group,%20I%20have%20a%20project%20I%20would%20like%20to%20discuss."
+                href={getWhatsAppUrl("Hello Thoram Group, I have a project I would like to discuss.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-between p-4 rounded-xl bg-white border border-zinc-900/[0.08] hover:border-emerald-600/40 transition-all group"
@@ -68,7 +68,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-zinc-900">Chat on WhatsApp</div>
-                    <div className="text-xs text-zinc-500">+234 906 791 4511 (Direct Lead)</div>
+                    <div className="text-xs text-zinc-500">{WHATSAPP_DISPLAY} (Direct Lead)</div>
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
@@ -118,7 +118,7 @@ export default function ContactSection() {
                 </p>
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="https://wa.me/2349067914511?text=Hello%20Thoram%20Group,%20I%20just%20submitted%20a%20project%20inquiry."
+                    href={getWhatsAppUrl("Hello Thoram Group, I just submitted a project inquiry.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600/10 border border-emerald-600/20 text-emerald-700 text-xs font-semibold hover:bg-emerald-600/20 transition-colors"
@@ -127,6 +127,7 @@ export default function ContactSection() {
                     <span>Follow up instantly on WhatsApp</span>
                   </a>
                   <button
+                    type="button"
                     onClick={() => {
                       setFormSubmitted(false);
                       setForm({
@@ -140,7 +141,7 @@ export default function ContactSection() {
                         message: "",
                       });
                     }}
-                    className="text-xs font-mono text-zinc-400 hover:text-zinc-700 transition-colors"
+                    className="text-xs font-mono text-zinc-500 hover:text-zinc-800 transition-colors"
                   >
                     Submit another inquiry
                   </button>
@@ -150,10 +151,12 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-name" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Your Name *
                     </label>
                     <input
+                      id="home-contact-name"
+                      name="name"
                       required
                       type="text"
                       value={form.name}
@@ -163,10 +166,12 @@ export default function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-email" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Work Email *
                     </label>
                     <input
+                      id="home-contact-email"
+                      name="email"
                       required
                       type="email"
                       value={form.email}
@@ -179,10 +184,12 @@ export default function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-phone" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Phone / WhatsApp
                     </label>
                     <input
+                      id="home-contact-phone"
+                      name="phone"
                       type="tel"
                       value={form.phone}
                       onChange={update("phone")}
@@ -191,10 +198,12 @@ export default function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-company" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Company / Organization
                     </label>
                     <input
+                      id="home-contact-company"
+                      name="company"
                       type="text"
                       value={form.company}
                       onChange={update("company")}
@@ -204,32 +213,36 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-interest" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Primary Focus
                     </label>
                     <select
+                      id="home-contact-interest"
+                      name="interest"
                       value={form.interest}
                       onChange={update("interest")}
-                      className="w-full bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 py-3 text-xs text-zinc-900 focus:outline-none transition-colors"
+                      className="w-full h-11 bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 text-xs text-zinc-900 focus:outline-none transition-colors truncate"
                     >
                       <option value="Business Systems & Custom Software">Business Systems</option>
-                      <option value="Customer Platforms & SaaS">Platforms & SaaS</option>
+                      <option value="Customer Platforms & SaaS">Platforms &amp; SaaS</option>
                       <option value="Mobile App Development">Mobile Apps</option>
-                      <option value="Automation & AI Workflows">Automation & AI</option>
+                      <option value="Automation & AI Workflows">Automation &amp; AI</option>
                       <option value="Product Strategy & Architecture">Product Strategy</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-budget" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Budget
                     </label>
                     <select
+                      id="home-contact-budget"
+                      name="budget"
                       value={form.budget}
                       onChange={update("budget")}
-                      className="w-full bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 py-3 text-xs text-zinc-900 focus:outline-none transition-colors"
+                      className="w-full h-11 bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 text-xs text-zinc-900 focus:outline-none transition-colors truncate"
                     >
                       <option value="< ₦3M (< $2k)">&lt; ₦3M (&lt; $2k)</option>
                       <option value="₦3M - ₦10M ($2k - $6k)">₦3M - ₦10M ($2k - $6k)</option>
@@ -239,13 +252,15 @@ export default function ContactSection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    <label htmlFor="home-contact-timeline" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
                       Timeline
                     </label>
                     <select
+                      id="home-contact-timeline"
+                      name="timeline"
                       value={form.timeline}
                       onChange={update("timeline")}
-                      className="w-full bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 py-3 text-xs text-zinc-900 focus:outline-none transition-colors"
+                      className="w-full h-11 bg-zinc-50 border border-zinc-900/[0.08] focus:border-orange-600 focus:bg-white rounded-xl px-3 text-xs text-zinc-900 focus:outline-none transition-colors truncate"
                     >
                       <option value="Immediate (< 2 weeks)">Immediate (&lt; 2 wks)</option>
                       <option value="1 - 2 Months">1 - 2 Months</option>
@@ -256,10 +271,12 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
-                    Requirements & Bottlenecks *
+                  <label htmlFor="home-contact-message" className="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 font-mono">
+                    Requirements &amp; Bottlenecks *
                   </label>
                   <textarea
+                    id="home-contact-message"
+                    name="message"
                     required
                     rows={4}
                     value={form.message}

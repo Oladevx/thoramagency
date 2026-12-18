@@ -1,10 +1,12 @@
 "use client";
 
-import { Check, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Check, ArrowRight, ExternalLink, Quote } from "lucide-react";
 import Link from "next/link";
+import { caseStudiesData } from "@/data/caseStudies";
 
 const projects = [
   {
+    id: "eduthoram-portal",
     client: "EduThoram Schools Network",
     tags: ["School Portal", "Institutional Software"],
     title: "EduThoramOS",
@@ -19,6 +21,7 @@ const projects = [
     ],
   },
   {
+    id: "dwealth-crm",
     client: "D-Wealth Global / DGNCrm",
     tags: ["Admissions CRM", "Pipeline Analytics"],
     title: "D-Wealth CRM",
@@ -33,11 +36,13 @@ const projects = [
     ],
   },
   {
+    id: "nissie-shelters",
     client: "Nissie Ideal Shelters",
     tags: ["Web Platform", "WhatsApp Lead Routing"],
     title: "Nissie Shelters",
     headline: "From lost spreadsheet leads to 2-second automated WhatsApp CRM routing.",
     desc: "A luxury property marketing portal with sub-second page loads and automated 2-second lead handoff directly to sales reps via WhatsApp Cloud API.",
+    image: "/case-studies/nissie-shelters.png",
     results: [
       "3.8x increase in qualified property inquiries",
       "2-second automated lead handoff via WhatsApp",
@@ -45,6 +50,7 @@ const projects = [
     ],
   },
   {
+    id: "scalewealth-crm",
     client: "Scale Wealth Estate",
     tags: ["Brokerage CRM", "Lead Sourcing"],
     title: "ScaleWealth Estate",
@@ -58,6 +64,7 @@ const projects = [
     ],
   },
   {
+    id: "manna-bible",
     client: "Manna Bible Project",
     tags: ["Scripture App", "Audio & Community"],
     title: "Manna Bible",
@@ -169,18 +176,18 @@ export default function SelectedWork() {
 
             <div className="flex items-center gap-4">
               <Link
-                href="/case-studies"
+                href={`/case-studies#${project.id}`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 hover:text-orange-500 transition-colors"
               >
                 <span>Read Full Case Study</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-zinc-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 hover:text-zinc-800 transition-colors"
                 >
                   <span>Live System</span>
                   <ExternalLink className="w-3 h-3" />
@@ -189,6 +196,35 @@ export default function SelectedWork() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Client Testimonials Strip */}
+      <div className="mt-14 pt-12 border-t border-zinc-900/[0.06]">
+        <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold mb-6">
+          What Client Leaders Say
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {caseStudiesData
+            .filter((cs) => cs.testimonial)
+            .slice(0, 3)
+            .map((cs) => (
+              <div
+                key={cs.id}
+                className="p-6 rounded-2xl bg-zinc-50/90 border border-zinc-900/[0.06] flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  <Quote className="w-5 h-5 text-orange-600/80" />
+                  <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed italic">
+                    &ldquo;{cs.testimonial?.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-zinc-200/70">
+                  <div className="text-xs font-bold text-zinc-900">{cs.testimonial?.author}</div>
+                  <div className="text-[11px] font-mono text-zinc-500">{cs.testimonial?.role}</div>
+                </div>
+              </div>
+            ))}
+        </div>
       </div>
     </section>
   );
