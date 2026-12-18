@@ -1,6 +1,11 @@
 import { createCRMLead } from "./crm";
 
 export const WHATSAPP_NUMBER = "2349067914511";
+export const WHATSAPP_DISPLAY = "+234 906 791 4511";
+
+export function getWhatsAppUrl(message = "Hello Thoram Group, I have a project I would like to discuss."): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export interface LeadPayload {
   name: string;
