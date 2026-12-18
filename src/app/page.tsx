@@ -9,7 +9,7 @@ import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-zinc-900 selection:bg-orange-500/20">
+    <div className="min-h-screen bg-white text-zinc-900 selection:bg-orange-500/20">
       <Hero />
       <ServicesSection />
       <WhoWeWorkWith />
@@ -18,6 +18,6 @@ export default function Home() {
       <ProcessSection />
       <WhyUsSection />
       <ContactSection />
-    </main>
+    </div>
   );
 }
