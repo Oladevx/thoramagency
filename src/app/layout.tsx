@@ -19,6 +19,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thoramgroup.com"),
   title: "Thoram Group — Product Engineering & Technology Studio",
   description:
     "Thoram Group designs, builds, and scales high-performance digital products for businesses ready to move faster — from business systems and customer platforms to mobile applications and automation.",
@@ -32,11 +33,31 @@ export const metadata: Metadata = {
     "automation AI",
     "system architecture",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Thoram Group — Product Engineering & Technology Studio",
     description:
       "We build the software that moves businesses forward. From business systems and customer platforms to mobile apps and automation.",
+    url: "https://thoramgroup.com",
+    siteName: "Thoram Group",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Thoram Group — Product Engineering & Technology Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thoram Group — Product Engineering & Technology Studio",
+    description:
+      "We build the software that moves businesses forward. From business systems and customer platforms to mobile apps and automation.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
@@ -56,11 +77,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${outfit.variable} ${inter.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
       <body className="font-body antialiased bg-white text-zinc-900 min-h-screen overflow-x-hidden flex flex-col justify-between">
         <AuthProvider>
           <Navbar />
-          <div className="flex-grow">{children}</div>
+          <main id="main-content" className="flex-grow">
+            {children}
+          </main>
           <Footer />
           <FloatingWhatsApp />
         </AuthProvider>
