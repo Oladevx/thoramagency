@@ -18,7 +18,7 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
 | Company details, contact channels, navigation, packages, stats, process, differentiators, general FAQ | `src/data/site.ts` |
 | 11 products (10 original + Vibe Coding Codex), screenshots, benefits, capabilities, steps, product FAQ | `src/data/products.ts` |
 | 6 homepage showcase items (the 5 established platforms feed the hero selector) | `src/data/showcase.ts` |
-| 5 services, aliases, deliverables, technical notes, service FAQ | `src/data/services.ts` |
+| 5 services, aliases, deliverables, technical notes, service visuals, service FAQ | `src/data/services.ts` |
 | 5 case studies, categories, related-case-study rules | `src/data/caseStudies.ts` |
 | 3 legacy insight articles | `src/data/articles.ts` (unchanged) |
 
@@ -154,6 +154,24 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
   ₦29,999/term, Branded app ₦600,000 setup); those figures are not republished on
   thoramgroup.com. Its WhatsApp link also uses +234 906 791 4511.
 
+### 2.9 Service visuals (20 December 2026)
+
+- The homepage service cards, the Services page sections and the service detail hero visuals
+  now show real screenshots instead of generic vector illustrations wherever a truthful fit
+  exists: EduThoramOS school operations dashboard (Business systems), Vibe Coding Codex
+  homepage (Customer platforms & SaaS), Manna Bible app home (Mobile products) and Vibe Coding
+  Codex AI grading engine (AI & automation). Each browser frame names the product and each
+  figure caption says whether it is client work or a live product. No new image files or
+  product claims were introduced.
+- **Strategy & architecture** remains the one service represented by a code-drawn illustration
+  with an “Illustrative workflow…” caption. No genuine architecture diagram, data model or
+  roadmap deliverable was available to publish; the asset request is in `ASSET_REQUIREMENTS.md`.
+- Because the live Vibe Coding Codex homepage screenshot is reused, its own pricing line
+  (“Pro Pass from $5/mo or $49 lifetime”) is visible inside the image on service and product
+  pages. Thoram Group page copy still states no prices.
+- **Owner check:** confirm the product-to-service image pairings are acceptable, especially Vibe
+  Coding Codex representing Customer platforms & SaaS and AI & automation.
+
 ---
 
 ## 3. Statistics and claims needing verification
@@ -184,6 +202,7 @@ insights. Each is an existing Thoram Group claim that has **not** been independe
 | Service technical notes (e.g., PostgreSQL, Docker, Dockerised deployment hints, declared tech stacks) | `services.ts` | Confirm each technology listed is genuinely used for that service |
 | Vibe Coding Codex product facts: 14 graded missions, 68 modules across 8 tracks, 6 engineering dimensions, 8+ MCP blueprints, Verified AI Talent Network | `/products/vibe-coding-codex`, homepage showcase, `products.ts` / `showcase.ts` | Confirm these figures on vibecodingcodex.com are current and that Thoram Group owns/publishes the product |
 | EduThoramOS live landing-page marketing cards (“₦85,000.00 payment received”, “96% today’s attendance”) | `eduthoram-website.png` in the EduThoramOS product gallery, case study and OG image | These are illustrative sample figures on the product's own public landing page, not audited metrics; confirm they are intended for marketing use |
+| Service visuals reuse EduThoramOS, Manna Bible and Vibe Coding Codex screenshots under Business systems, Customer platforms & SaaS, Mobile products and AI & automation | Homepage service cards, `/services`, `/services/[id]` hero figures via `src/data/services.ts` (`image`) | Confirm the owner is happy for each product screenshot to represent that service; Strategy & architecture still needs a genuine sample diagram or sign-off on the illustration |
 
 ---
 

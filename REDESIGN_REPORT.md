@@ -18,7 +18,7 @@ The customer-facing site was rebuilt inside the existing Next.js 14.2.29 App Rou
 - an honest lead-submission flow that keeps the existing Supabase + WhatsApp mechanism, reports “submitted but unconfirmed” when sync cannot be verified, and never claims success it cannot prove;
 - redacted, cropped product screenshots with originals preserved outside `public/`.
 
-**Final local checks:** TypeScript passes, lint passes with 0 errors and 10 expected `no-img-element` warnings, and the production build succeeds with **55/55 static pages** and the same 10 warnings. The 142-combination headless-Chrome QA run (before the screenshot redaction pass) reported **0 flagged problems**. Follow-up checks after the live-site captures and Vibe Coding Codex addition cover the homepage, Products listing, product and case-study pages, mobile overflow, gallery dialog and metadata. The work has been committed and pushed to `origin/master` at the owner's request; nothing has been deployed (see §12).
+**Final local checks:** TypeScript passes, lint passes with 0 errors and 11 expected `no-img-element` warnings, and the production build succeeds with **55/55 static pages** and the same 11 warnings. The 142-combination headless-Chrome QA run (before the screenshot redaction pass) reported **0 flagged problems**. Follow-up checks cover the homepage (including the service cards), Products listing, product, service and case-study pages, mobile overflow, gallery dialog and metadata. The work has been committed and pushed to `origin/master` at the owner's request; nothing has been deployed by this session (see §12).
 
 ---
 
@@ -31,7 +31,7 @@ The customer-facing site was rebuilt inside the existing Next.js 14.2.29 App Rou
 | No broken routes, links, forms or auth | All 10 original product routes plus the new Vibe Coding Codex route, five case-study URLs, service aliases, `/portfolio` redirect, login/signup and portal/admin routes remain; checks in §12 |
 | No exposed secrets introduced | No secret was added; pre-existing hardcoded fallbacks and workflow values are flagged in `CONTENT_AUDIT.md` §7 for the owner to rotate/remove |
 | Unrelated admin/portal software untouched | `admin/`, `portal/`, `context/`, `lib/firebase.ts`, `lib/tokens.ts`, `lib/utils.ts` and `data/articles.ts` were not rewritten |
-| Committed/pushed only when asked | After local delivery the owner asked for a push; the redesign was pushed to `origin/master`. A follow-up commit carries the Vibe Coding Codex addition, live-site screenshots and branded social card. Nothing has been deployed |
+| Committed/pushed only when asked | After local delivery the owner asked for a push; the redesign was pushed to `origin/master`, followed by a second commit for Vibe Coding Codex, live-site screenshots and the branded social card, and a third for real service-card visuals. Nothing has been deployed by this session |
 | No invented products, customers, testimonials, statistics, prices or live data | All public content comes from the supplied project data or is explicitly qualified; legacy figures are flagged, not endorsed |
 | Preserve existing logo | All existing logo files remain; no mark was redrawn |
 | British English and restrained motion | Copy and interaction rules follow `DESIGN_SYSTEM.md`; motion honours `prefers-reduced-motion` |
@@ -42,7 +42,7 @@ The customer-facing site was rebuilt inside the existing Next.js 14.2.29 App Rou
 
 ### Homepage (`/`)
 
-Order: sticky header → product-led two-column hero → selected clients and products → open-layout impact figures → “Explore our products” showcase → illustrated services bento → featured case studies → dark process → service packages → Why Thoram Group → testimonials (role-attributed, linked to case studies) → FAQ → final CTA → dark footer.
+Order: sticky header → product-led two-column hero → selected clients and products → open-layout impact figures → “Explore our products” showcase → screenshot-led services bento → featured case studies → dark process → service packages → Why Thoram Group → testimonials (role-attributed, linked to case studies) → FAQ → final CTA → dark footer.
 
 Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software that moves your business forward.” with only “forward.” highlighted, primary “Start a Project ↗”, secondary “Explore Our Work →”. The product selector is manual, works without JavaScript (all five panels are rendered; CSS/JS tabs enhance it), and covers EduThoramOS, Manna Bible, Scale Wealth, Nissie Shelters and D-Wealth Global.
 
@@ -59,6 +59,7 @@ Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software
 - `/services` has a hero, capability anchor navigation that accounts for the sticky header, alternating capability sections (problem, how, benefits, visual, deliverables, and expandable technical detail), relevant case studies, FAQ and final CTA.
 - Canonical services: `business-systems`, `customer-platforms`, `mobile-products`, `automation-ai`, `strategy-architecture`. Legacy IDs are resolved through aliases: `web-engineering` and `web-development` → `customer-platforms`; `mobile-apps` → `mobile-products`; `ai-agents` and `ai-solutions` → `automation-ai`; `strategy-advisory` → `strategy-architecture`.
 - Alias URLs render the canonical service with a canonical tag pointing to the canonical URL (verified for `/services/web-engineering`).
+- Service visuals use real screenshots inside browser chrome wherever a truthful fit exists: EduThoramOS dashboard (Business systems), Vibe Coding Codex homepage (Customer platforms & SaaS), Manna Bible app (Mobile products) and Vibe Coding Codex AI grading engine (AI & automation). Strategy & architecture keeps the code-drawn illustration with an “Illustrative workflow…” caption, because no genuine diagram or roadmap artefact exists in the repository. `src/data/services.ts` holds the optional `image` field and `src/components/ui/ServiceVisual.tsx` renders either the screenshot frame or the illustration fallback.
 
 ### Case studies
 
@@ -114,7 +115,7 @@ Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software
 
 - `Hero.tsx`, `Header.tsx`, `MobileNavigation.tsx`, `ProductShowcase.tsx`, `ShowcaseParts.tsx`, `ProductCard.tsx`, `CaseStudiesExplorer.tsx`, `CaseStudyCard.tsx`, `ServiceCard.tsx`, `ProcessTimeline.tsx`, `PackageCard.tsx`, `Testimonial.tsx`, `FinalCTA.tsx`, `Footer.tsx`, `WhatsAppButton.tsx`, `ClientLogoStrip.tsx`
 - `src/components/sections/`: `ServicesBento.tsx`, `FeaturedCaseStudies.tsx`, `ProcessSection.tsx`, `PackagesSection.tsx`, `StatsSection.tsx`, `TestimonialsSection.tsx`, `WhyThoram.tsx`, `FAQSection.tsx`
-- `src/components/ui/` and `src/components/illustrations/`: `ServiceIllustration.tsx`, `SolutionIllustration.tsx`
+- `src/components/ui/` and `src/components/illustrations/`: `ServiceVisual.tsx`, `ServiceIllustration.tsx`, `SolutionIllustration.tsx`
 - `src/components/contact/`: `ContactForm.tsx`, `ProjectEnquiryForm.tsx`
 
 **Pages and route files**
@@ -231,7 +232,7 @@ Implemented and checked:
 - **Images:** below-fold gallery and thumbnail images use `loading="lazy"` and `decoding="async"`; intrinsic `width`/`height` set to prevent layout shift; hero product visual uses priority loading where applicable.
 - **Build first-load JS (from route table):** homepage 119 kB, products 110 kB, product detail 115 kB, services 112 kB, case studies 119 kB, case-study detail 114 kB, contact 131 kB, about 96 kB; admin/portal remain heavier (255/258 kB) and are not customer-facing entry points.
 - **Images:** PNG screenshots total roughly 2.2 MB across `public/case-studies/` and `public/products/`, loaded lazily (the 1200×630 social card is about 225 KB and is not rendered on pages); converting screenshots to WebP/AVIF is recommended in `ASSET_REQUIREMENTS.md` §3.
-- **Not measured:** real Lighthouse scores, real-device LCP/CLS/INP and bandwidth tests were not run in this environment. Ten `no-img-element` lint warnings remain because static export disables Next image optimisation.
+- **Not measured:** real Lighthouse scores, real-device LCP/CLS/INP and bandwidth tests were not run in this environment. Eleven `no-img-element` lint warnings remain because static export disables Next image optimisation.
 
 ---
 
@@ -295,8 +296,8 @@ Full register: [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md). Key points:
 | Check | Command | Result |
 | --- | --- | --- |
 | TypeScript | `cmd /c "npx tsc --noEmit"` | Passed, no output |
-| Lint | `cmd /c "npm run lint"` | Passed: 0 errors, 10 `@next/next/no-img-element` warnings |
-| Production build | `cmd /c "npm run build"` | Passed: **55/55 static pages** generated, 10 `no-img-element` warnings, 0 errors |
+| Lint | `cmd /c "npm run lint"` | Passed: 0 errors, 11 `@next/next/no-img-element` warnings |
+| Production build | `cmd /c "npm run build"` | Passed: **55/55 static pages** generated, 11 `no-img-element` warnings, 0 errors |
 
 The lint script was repaired during the redesign: the original `eslint.config.mjs` imported `eslint/config` under ESLint 8.57.1 and failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. It was replaced by `.eslintrc.json` and `next lint`.
 
@@ -316,6 +317,15 @@ The lint script was repaired during the redesign: the original `eslint.config.mj
 - **Build re-run:** TypeScript and lint pass; production build succeeds with **55/55 static pages**, 10 `no-img-element` warnings, 0 errors. Sitemap contains 35 URLs and includes `/products/vibe-coding-codex`.
 - **Targeted browser QA after the follow-up:** 36 checks. 34 passed on the first run; the two flags on `/products/eduthoram-os` (broken-image snapshot taken before lazy images had loaded, and the known static-server RSC prefetch message) cleared on an isolated re-test after waiting for lazy images: 0 broken images, no overflow (`scrollWidth` 1265 ≤ 1280), all gallery images loaded at their dimensions. Verified passing: homepage 5 hero tabs / 6 showcase tabs, selecting Vibe Coding Codex renders the right panel with demo + product links and no fake case-study link; no overflow or console errors on home, Products and Vibe page (1280 desktop and 375 mobile); Products listing shows 4 live cards including Vibe; Vibe gallery dialog opens with 3 images and closes on Escape; Vibe OG image uses its homepage capture; EduThoramOS product has 5 gallery images led by the landing hero; EduThoramOS case study OG updated; About/Services/other pages carry the `/brand/og-card.png` OG + Twitter tags. Visual spot-checks of the new hero shot, Vibe product page, Products live grid and homepage Vibe panel looked correct. The full 142-combination suite was **not** repeated after this follow-up.
 - **Repository:** changes committed and pushed to `origin/master` at the owner's request; `asset-originals/` stays git-ignored because it contains unredacted personal data.
+
+### Service visual pass (20 December 2026)
+
+- **Real images on service cards:** the two large homepage cards under “Five ways we help you build a better business” (Business systems and Customer platforms & SaaS) previously showed code-drawn vector illustrations. They now show real screenshots in browser chrome: the EduThoramOS school operations dashboard and the Vibe Coding Codex SaaS homepage. The same treatment was applied to the Services page hero, the alternating service section visuals and each service detail hero via a new `ServiceVisual` component and optional `Service.image` data in `src/data/services.ts`.
+- **Mapping:** Business systems → `eduthoram-dashboard.png` (real client work); Customer platforms & SaaS → `vibecoding-home.png` (live product); Mobile products → `manna-home.png` (real client work); AI & automation → `vibecoding-grading.png` (live product); Strategy & architecture → code-drawn illustration with an “Illustrative workflow…” caption, because no genuine diagram or roadmap deliverable exists in the repository (open asset request in `ASSET_REQUIREMENTS.md`). Each frame is labelled with the product name and each figure carries a factual caption.
+- **Metadata fix:** `/services/[id]` metadata now includes the branded OG card and `summary_large_image` Twitter card, matching the rest of the site.
+- **Docs:** `ASSET_REQUIREMENTS.md`, `CONTENT_AUDIT.md` and this report record the service visual inventory, the one remaining illustration and the owner checks (product-to-service pairings; the Vibe screenshot includes its own pricing line inside the image).
+- **Build and QA:** TypeScript passes, lint passes with 0 errors and 11 expected `no-img-element` warnings, and the production build succeeds with **55/55 static pages** and 35 sitemap URLs. Headless-Chrome QA at 1280 px desktop and 375 px mobile on `/`, `/services`, `/services/business-systems`, `/services/customer-platforms` and `/services/strategy-architecture` verified: no horizontal overflow, no broken images after lazy load, no console errors; the homepage’s two large cards show the EduThoramOS dashboard and Vibe Coding Codex homepage screenshots; `/services` renders the hero plus five section visuals (five real screenshots and the labelled Strategy illustration); service detail pages show the matching screenshot with caption and carry the brand OG/Twitter card; Strategy & architecture keeps its labelled illustration. Screenshots were visually reviewed for the homepage section, Services hero and first/Strategy sections, Customer platforms detail and mobile views. The full 142-combination suite was not repeated.
+- **Repository:** committed and pushed to `origin/master` at the owner's request; nothing has been deployed by this session.
 
 ### Not tested / limitations
 

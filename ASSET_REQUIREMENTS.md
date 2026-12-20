@@ -1,7 +1,7 @@
 # Asset requirements and screenshot audit
 
 **Project:** Thoram Group website redesign
-**Last updated:** 19 December 2026
+**Last updated:** 20 December 2026
 **Scope:** images, logos, social cards and screenshot hygiene. Copy, claims and legal review live in `CONTENT_AUDIT.md`; visual rules live in `DESIGN_SYSTEM.md`.
 
 ---
@@ -54,6 +54,20 @@ Four clean captures from live public product sites were added in `public/product
 
 **Seven products have no screenshots** and use code-drawn illustrations: CareFlow Suite, DirectStay Engine, Growth OS, AI Sales Engine, Conversion Lab, Brand Visibility and Automation Studio. Vibe Coding Codex, added as the eleventh product, has three clean live-site captures.
 
+### Service visuals (20 December 2026)
+
+Service cards on the homepage, the Services page and each service detail page hero now show **real screenshots** inside browser chrome instead of generic vector illustrations. The visuals reuse existing inventory files; no new image files were added. Every frame is labelled with the product name and every figure carries a caption naming it as client work or a live product.
+
+| Service | Visual now used | Source |
+| --- | --- | --- |
+| Business systems | `eduthoram-dashboard.png` | Real client work — EduThoramOS school operations dashboard |
+| Customer platforms & SaaS | `vibecoding-home.png` | Live product — Vibe Coding Codex SaaS homepage |
+| Mobile products | `manna-home.png` | Real client work — Manna Bible mobile app home screen |
+| AI & automation | `vibecoding-grading.png` | Live product — Vibe Coding Codex AI grading engine |
+| Strategy & architecture | Code-drawn `strategy-architecture` illustration | **Still an illustration** — no genuine diagram or roadmap deliverable exists in the repo yet |
+
+The homepage bento shows visuals only on the two large cards (Business systems and Customer platforms & SaaS); the other three services are text-only cards there and show their visuals on `/services` and their detail pages.
+
 ---
 
 ## 2. Screenshot audit and remediation (19 December 2026)
@@ -101,15 +115,17 @@ Every supplied screenshot was reviewed at full size and at 3–4× zoom on the a
 6. **D-Wealth CRM product page decision.** The CRM has a verified demo (`https://dgncrm.com`) and a case study, but no product detail route. Either add a product entry (name, positioning, features, demo, case study) or confirm that the case study is the only destination.
 7. **Screenshots for the seven solution products.** CareFlow Suite, DirectStay Engine, Growth OS, AI Sales Engine, Conversion Lab, Brand Visibility and Automation Studio currently use illustrations. Supply real UI captures or confirm that illustrations are the intended long-term treatment.
 8. **Social card — supplied.** `public/brand/og-card.png` (1200 × 630) is wired into metadata. Optional follow-up: per-product or per-case-study 1200 × 630 cards if the owner wants more tailored link previews.
+9. **Strategy & architecture service visual.** The only service still showing the code-drawn illustration (on `/services` and `/services/strategy-architecture`, captioned “Illustrative workflow…”). Supply a sanitised sample deliverable — an architecture diagram, data model or phased roadmap with client details removed — or confirm the illustration is the intended long-term treatment.
+10. **Confirm service-visual pairings.** The service cards reuse EduThoramOS, Manna Bible and Vibe Coding Codex screenshots to represent Business systems, Customer platforms & SaaS, Mobile products and AI & automation. Confirm the owner is happy with those product-to-service pairings (in particular Vibe Coding Codex appearing under Customer platforms & SaaS and AI & automation).
 
 ### P2 — quality and maintenance
 
-9. **Case-study constraints and design decisions.** The detail template supports both, but no verified copy exists for any of the five studies, so the sections are omitted. Supply factual constraints (budget, timeline, compliance, legacy systems) and 2–3 real design/engineering decisions per study. Recorded in `CONTENT_AUDIT.md`.
-10. **Richer galleries.** Two to four additional clean screens per case study would make the portfolio more convincing. Use demo data, not live customer records.
-11. **Manna reflections content preference.** The screen shows a public sermon title and a public figure’s name. This is not private data, but the owner may prefer a neutral sample reflection for a marketing site.
-12. **Image compression.** Existing files total roughly 1.5 MB in `public/case-studies/` (largest `manna-community.png` at roughly 435 KB) plus about 0.75 MB in `public/products/`. Convert to WebP or AVIF at quality ~80 (target under 150 KB each), keep the PNG originals in `asset-originals/`, and update the paths. The site uses `images.unoptimized` under static export, so there is no automatic Next.js optimisation.
-13. **Unused legacy files.** `public/next.svg`, `vercel.svg`, `file.svg`, `globe.svg` and `window.svg` are not referenced by the redesign. Confirm and remove them at deployment. Keep all logo variants.
-14. **Icon refresh.** Confirm `favicon.ico`, `icon-192.png` and `apple-touch-icon.png` are exported from the current logo; replace only if the existing marks are out of date.
+11. **Case-study constraints and design decisions.** The detail template supports both, but no verified copy exists for any of the five studies, so the sections are omitted. Supply factual constraints (budget, timeline, compliance, legacy systems) and 2–3 real design/engineering decisions per study. Recorded in `CONTENT_AUDIT.md`.
+12. **Richer galleries.** Two to four additional clean screens per case study would make the portfolio more convincing. Use demo data, not live customer records.
+13. **Manna reflections content preference.** The screen shows a public sermon title and a public figure’s name. This is not private data, but the owner may prefer a neutral sample reflection for a marketing site.
+14. **Image compression.** Existing files total roughly 1.5 MB in `public/case-studies/` (largest `manna-community.png` at roughly 435 KB) plus about 1.1 MB in `public/products/` (including the 225 KB social card). Convert to WebP or AVIF at quality ~80 (target under 150 KB each), keep the PNG originals in `asset-originals/`, and update the paths. The site uses `images.unoptimized` under static export, so there is no automatic Next.js optimisation.
+15. **Unused legacy files.** `public/next.svg`, `vercel.svg`, `file.svg`, `globe.svg` and `window.svg` are not referenced by the redesign. Confirm and remove them at deployment. Keep all logo variants.
+16. **Icon refresh.** Confirm `favicon.ico`, `icon-192.png` and `apple-touch-icon.png` are exported from the current logo; replace only if the existing marks are out of date.
 
 ---
 
@@ -140,6 +156,8 @@ Every supplied screenshot was reviewed at full size and at 3–4× zoom on the a
 | Branded 1200 × 630 social card | Link previews | Development | P1 | **Supplied** — `public/brand/og-card.png` |
 | Vibe Coding Codex screenshots + product page | Product page, showcase, listing | Owner / Development | P1 | **Supplied** (19 Dec 2026) — 3 live-site captures |
 | EduThoramOS live landing-page capture | Product gallery, case study, OG image | Owner / Development | P2 | **Supplied** (19 Dec 2026) — `public/products/eduthoram-website.png` |
+| Service visuals (4 of 5 services) | Homepage service cards, Services page, service detail heroes | Development | P1 | **Supplied** (20 Dec 2026) — real EduThoramOS, Vibe Coding Codex and Manna Bible screenshots |
+| Strategy & architecture service visual | `/services`, `/services/strategy-architecture` | Thoram Group | P1 | Missing (labelled illustration in use) |
 | Constraints + design decisions | Case-study detail pages | Thoram Group | P2 | Missing (sections omitted) |
 | WebP/AVIF derivatives | Performance | Development | P2 | Not started |
 | Legacy SVG cleanup | Deployment hygiene | Development | P2 | Pending confirmation |

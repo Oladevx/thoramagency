@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
-import { ServiceIllustration } from "@/components/illustrations/ServiceIllustration";
+import { ServiceVisual } from "@/components/ui/ServiceVisual";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { FinalCTA } from "@/components/FinalCTA";
 import {
@@ -23,7 +23,7 @@ import {
   getServiceFaqs,
 } from "@/data/services";
 import { getCaseStudiesForServiceSlugs } from "@/data/caseStudies";
-import { siteConfig } from "@/data/site";
+import { siteConfig, defaultOgImage, defaultOgImagePath } from "@/data/site";
 
 interface ServicePageProps {
   params: { id: string };
@@ -51,11 +51,13 @@ export function generateMetadata({ params }: ServicePageProps): Metadata {
       title: `${service.navLabel} — Thoram Group`,
       description,
       url: `/services/${service.id}`,
+      images: [defaultOgImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${service.navLabel} — Thoram Group`,
       description,
+      images: [defaultOgImagePath],
     },
   };
 }
@@ -160,11 +162,11 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
 
             <div className="min-w-0">
-              <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-soft-md sm:p-4">
-                <ServiceIllustration type={service.illustration} />
-                <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-muted">
-                  Illustrative workflow showing how {service.navLabel.toLowerCase()}{" "}
-                  connect people, data and day-to-day operations.
+              <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-brand-soft p-3 shadow-soft-md sm:p-4">
+                <ServiceVisual service={service} priority />
+                <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-secondary">
+                  {service.image?.caption ??
+                    `Illustrative workflow showing how ${service.navLabel.toLowerCase()} connect people, data and day-to-day operations.`}
                 </figcaption>
               </figure>
             </div>

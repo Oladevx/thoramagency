@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
-import { ServiceIllustration } from "@/components/illustrations/ServiceIllustration";
+import { ServiceVisual } from "@/components/ui/ServiceVisual";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { FinalCTA } from "@/components/FinalCTA";
 import { FAQSection } from "@/components/sections/FAQSection";
@@ -42,6 +42,8 @@ const navItems = servicesData.map((service) => ({
 }));
 
 export default function ServicesPage() {
+  const business = servicesData[0];
+
   return (
     <>
       {/* Hero */}
@@ -76,11 +78,11 @@ export default function ServicesPage() {
             </div>
 
             <div className="min-w-0">
-              <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-soft-md sm:p-4">
-                <ServiceIllustration type="business-systems" />
-                <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-muted">
-                  Illustrative workflow: one operational system connecting
-                  enquiries, scheduling, billing and reporting.
+              <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-brand-soft p-3 shadow-soft-md sm:p-4">
+                <ServiceVisual service={business} priority />
+                <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-secondary">
+                  {business.image?.caption ??
+                    "Illustrative workflow: one operational system connecting enquiries, scheduling, billing and reporting."}
                 </figcaption>
               </figure>
             </div>
@@ -236,8 +238,12 @@ export default function ServicesPage() {
                   )}
                 >
                   <div className="lg:sticky lg:top-40">
-                    <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-soft-sm sm:p-4">
-                      <ServiceIllustration type={service.illustration} />
+                    <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-brand-soft p-3 shadow-soft-sm sm:p-4">
+                      <ServiceVisual service={service} />
+                      <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-secondary">
+                        {service.image?.caption ??
+                          "Illustrative workflow showing how this service connects people, data and day-to-day operations."}
+                      </figcaption>
                     </figure>
 
                     {/* Deliverables & technical detail */}

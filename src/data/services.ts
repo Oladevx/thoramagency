@@ -12,6 +12,21 @@ export interface ServiceDeliverable {
   description: string;
 }
 
+/**
+ * A real screenshot from delivered client work or a live Thoram Group
+ * product, used as the service's visual on cards and detail pages.
+ */
+export interface ServiceImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Context shown in the browser-frame chrome, never an invented URL. */
+  label: string;
+  /** Factual caption naming the real product or client platform shown. */
+  caption: string;
+}
+
 export interface Service {
   id: string;
   /** Older service detail URLs that should keep resolving to this service. */
@@ -33,6 +48,8 @@ export interface Service {
   tech: string[];
   technicalNotes: string[];
   illustration: ServiceIllustrationType;
+  /** Real screenshot for this service; omitted where no genuine image exists. */
+  image?: ServiceImage;
   caseStudySlugs: string[];
   enquiryLabel: string;
 }
@@ -105,6 +122,15 @@ export const servicesData: Service[] = [
       "Structured database design for reporting and future integrations",
     ],
     illustration: "business-systems",
+    image: {
+      src: "/case-studies/eduthoram-dashboard.png",
+      alt: "EduThoramOS school operations dashboard showing student, teacher, attendance and fee summaries",
+      width: 1024,
+      height: 454,
+      label: "EduThoramOS · operations dashboard",
+      caption:
+        "Real client work: EduThoramOS school operations dashboard.",
+    },
     caseStudySlugs: ["eduthoram-portal", "scalewealth-crm", "dwealth-crm"],
     enquiryLabel: "Business systems & internal software",
   },
@@ -177,6 +203,15 @@ export const servicesData: Service[] = [
       "Accessibility checks and responsive layouts across common device sizes",
     ],
     illustration: "customer-platforms",
+    image: {
+      src: "/products/vibecoding-home.png",
+      alt: "Vibe Coding Codex live SaaS homepage with browser workspace preview and build mission calls to action",
+      width: 1440,
+      height: 718,
+      label: "Vibe Coding Codex · live SaaS platform",
+      caption:
+        "Live product: Vibe Coding Codex SaaS platform homepage.",
+    },
     caseStudySlugs: ["nissie-shelters", "dwealth-crm", "scalewealth-crm"],
     enquiryLabel: "Customer platforms & SaaS",
   },
@@ -246,6 +281,15 @@ export const servicesData: Service[] = [
       "Release automation and store submission support",
     ],
     illustration: "mobile-products",
+    image: {
+      src: "/case-studies/manna-home.png",
+      alt: "Manna Bible mobile app home screen with daily devotional, reading tabs and bottom navigation",
+      width: 1024,
+      height: 466,
+      label: "Manna Bible · daily devotional app",
+      caption:
+        "Real client work: Manna Bible mobile app home screen.",
+    },
     caseStudySlugs: ["manna-bible"],
     enquiryLabel: "Mobile app",
   },
@@ -316,6 +360,15 @@ export const servicesData: Service[] = [
       "Integrations through APIs, webhooks and scheduled jobs",
     ],
     illustration: "automation-ai",
+    image: {
+      src: "/products/vibecoding-grading.png",
+      alt: "Vibe Coding Codex live AI grading engine scoring a build mission across engineering checks",
+      width: 1440,
+      height: 836,
+      label: "Vibe Coding Codex · AI grading engine",
+      caption:
+        "Live product: Vibe Coding Codex AI grading engine.",
+    },
     caseStudySlugs: ["nissie-shelters", "scalewealth-crm"],
     enquiryLabel: "AI & automation",
   },

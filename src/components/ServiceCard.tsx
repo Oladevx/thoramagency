@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/data/services";
-import { ServiceIllustration } from "./illustrations/ServiceIllustration";
+import { ServiceVisual } from "./ui/ServiceVisual";
 import { cn } from "@/lib/utils";
 
 export const serviceCtaLabels: Record<string, string> = {
@@ -34,8 +34,8 @@ export function ServiceCard({
       )}
     >
       {showIllustration && (
-        <div className="bg-brand-soft p-3 sm:p-4">
-          <ServiceIllustration type={service.illustration} className="rounded-xl" />
+        <div className="flex bg-brand-soft p-3 sm:p-4 md:min-h-[340px] md:items-center">
+          <ServiceVisual service={service} compact className="w-full" />
         </div>
       )}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
