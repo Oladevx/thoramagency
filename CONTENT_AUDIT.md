@@ -16,8 +16,8 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
 | Domain | Single source |
 | --- | --- |
 | Company details, contact channels, navigation, packages, stats, process, differentiators, general FAQ | `src/data/site.ts` |
-| 10 products, screenshots, benefits, capabilities, steps, product FAQ | `src/data/products.ts` |
-| 5 homepage showcase items | `src/data/showcase.ts` |
+| 11 products (10 original + Vibe Coding Codex), screenshots, benefits, capabilities, steps, product FAQ | `src/data/products.ts` |
+| 6 homepage showcase items (the 5 established platforms feed the hero selector) | `src/data/showcase.ts` |
 | 5 services, aliases, deliverables, technical notes, service FAQ | `src/data/services.ts` |
 | 5 case studies, categories, related-case-study rules | `src/data/caseStudies.ts` |
 | 3 legacy insight articles | `src/data/articles.ts` (unchanged) |
@@ -47,7 +47,7 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
   - **D-Wealth Global / D-Wealth CRM (DGNCrm)** — admissions CRM and counsellor pipeline for
     international student recruitment; demo `https://dgncrm.com`; case study
     `/case-studies/dwealth-crm`; appears in the homepage showcase (`dwealth-crm`) but has no
-    product-catalogue route because it is not one of the 10 product records.
+    product-catalogue route because it is not one of the catalogue product records.
 - **Ambiguity:** the underlying names (“Scale Wealth Estate”, “ScaleWealth”, “D-Wealth Global”,
   “DGNCrm”, “D-Wealth CRM”) overlap in earlier copy. The public site now uses “Scale Wealth” for
   the real-estate product and “D-Wealth CRM” for the admissions platform.
@@ -57,13 +57,16 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
 
 ### 2.3 Products vs client platforms in the homepage showcase
 
-- The showcase contains five entries: EduThoramOS, Manna Bible and Scale Wealth (derived from
-  `products.ts`), plus Nissie Shelters and D-Wealth CRM (client platforms derived from
-  case-study content in `showcase.ts`).
+- The showcase contains six entries: EduThoramOS, Manna Bible, Scale Wealth and Vibe Coding
+  Codex (derived from `products.ts`), plus Nissie Shelters and D-Wealth CRM (client platforms
+  derived from case-study content in `showcase.ts`). The homepage hero selector keeps the five
+  established platforms (EduThoramOS, Manna Bible, Scale Wealth, Nissie Shelters, D-Wealth CRM)
+  through `heroShowcaseItems`.
 - Nissie Shelters and D-Wealth CRM intentionally have **no** `/products/[id]` detail route; their
   showcase panel links only to the live demo (D-Wealth CRM) and their case studies. No product
   page was fabricated for them.
-- The Products listing shows only the 10 real product records; the 7 solution products use
+- The Products listing shows 11 product records: 4 live products (EduThoramOS, Scale Wealth,
+  Manna Bible, Vibe Coding Codex) and 7 productised solutions. The solution products use
   bespoke SVG illustrations instead of screenshots.
 
 ### 2.4 Packages
@@ -130,6 +133,27 @@ material was inconsistent or missing, the copy was either qualified, omitted, or
 - **Social links:** no verified company social profiles exist in the repository, so
   `siteConfig.socials` is empty and the footer shows no social icons.
 
+### 2.8 Vibe Coding Codex (added 19 December 2026)
+
+- **Source:** the public site `https://vibecodingcodex.com` (homepage, Codex library and pricing
+  page), checked 19 December 2026. Added as an eleventh product (`vibe-coding-codex`, `kind:
+  "live"`, demo `https://vibecodingcodex.com`) at the owner's direction, with a product page,
+  Products listing card and homepage showcase entry. No case study was created because no
+  challenge/results/testimonial evidence was supplied.
+- **Screenshots:** three clean, chrome-free captures of the public site in `public/products/`
+  (`vibecoding-home.png`, `vibecoding-grading.png`, `vibecoding-missions.png`).
+- **Claims that belong to the product's own public site and still need owner verification:**
+  14 graded build missions; 68 modules across 8 tracks; six grading dimensions; 8+ MCP
+  blueprints; Codex reference library and Prompt Library; live AI grading engine; Verified AI
+  Talent Network / Builder DNA scorecard; Mission 01 free. The live site's pricing (“from $5/mo
+  or $49 lifetime”) is deliberately **not** republished on thoramgroup.com; the product page
+  points visitors to vibecodingcodex.com for current plans.
+- **EduThoramOS live site:** the public landing page at `https://eduthoramos.web.app` (captured
+  19 December 2026) was added as the first screenshot for EduThoramOS and its case study. The
+  landing page displays its own pricing tiers (Free trial, Standard ₦19,999/term, Pro
+  ₦29,999/term, Branded app ₦600,000 setup); those figures are not republished on
+  thoramgroup.com. Its WhatsApp link also uses +234 906 791 4511.
+
 ---
 
 ## 3. Statistics and claims needing verification
@@ -158,6 +182,8 @@ insights. Each is an existing Thoram Group claim that has **not** been independe
 | “We do not load advertising or analytics trackers on this website” | Privacy Policy | Confirm no analytics tag is added at deploy/host level |
 | “Last updated: 7 July 2026” | Privacy, Terms | Replace with the actual legal sign-off date |
 | Service technical notes (e.g., PostgreSQL, Docker, Dockerised deployment hints, declared tech stacks) | `services.ts` | Confirm each technology listed is genuinely used for that service |
+| Vibe Coding Codex product facts: 14 graded missions, 68 modules across 8 tracks, 6 engineering dimensions, 8+ MCP blueprints, Verified AI Talent Network | `/products/vibe-coding-codex`, homepage showcase, `products.ts` / `showcase.ts` | Confirm these figures on vibecodingcodex.com are current and that Thoram Group owns/publishes the product |
+| EduThoramOS live landing-page marketing cards (“₦85,000.00 payment received”, “96% today’s attendance”) | `eduthoram-website.png` in the EduThoramOS product gallery, case study and OG image | These are illustrative sample figures on the product's own public landing page, not audited metrics; confirm they are intended for marketing use |
 
 ---
 
@@ -221,7 +247,12 @@ Full detail is in [ASSET_REQUIREMENTS.md](./ASSET_REQUIREMENTS.md). Summary:
   an illustrated lead-routing visual in the showcase.
 - No client logo files exist in `public/`; the client strip uses typographic names only. No
   third-party marks were recreated.
-- No Open Graph / social share image exists; see asset requirements.
+- A branded 1200 × 630 social card now exists at `public/brand/og-card.png` and is the default
+  Open Graph/Twitter image across indexable pages; product and case-study pages use their own
+  screenshot where available.
+- Four clean captures from public product sites were added to `public/products/`: the
+  EduThoramOS landing hero and three Vibe Coding Codex screens (homepage, grading engine and
+  mission showcase).
 - Legacy unused files remain in `public/` (`logo-original.png`, `logo.png`, `logo-badge.png`,
   `logo-transparent.png`, Next.js starter SVGs). They were left untouched; confirm whether they
   are needed before pruning.

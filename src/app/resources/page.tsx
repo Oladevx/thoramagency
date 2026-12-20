@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
 import { FinalCTA } from "@/components/FinalCTA";
 import { articles } from "@/data/articles";
-import { generalFaqs } from "@/data/site";
+import { generalFaqs, defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Resources — Insights & Frequently Asked Questions",
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description:
       "Insights and answers to common questions about working with Thoram Group.",
     url: "/resources",
+    images: [defaultOgImage],
   },
 };
 

@@ -63,20 +63,22 @@ export function ShowcaseActions({
           />
         </a>
       )}
-      <a
-        href={item.caseStudyUrl}
-        className={
-          tone === "dark"
-            ? "group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
-            : "group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-content-secondary underline decoration-line-strong underline-offset-4 transition-colors hover:text-content"
-        }
-      >
-        <span>Read the case study</span>
-        <ArrowRight
-          className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
-          aria-hidden="true"
-        />
-      </a>
+      {item.caseStudyUrl && (
+        <a
+          href={item.caseStudyUrl}
+          className={
+            tone === "dark"
+              ? "group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+              : "group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-content-secondary underline decoration-line-strong underline-offset-4 transition-colors hover:text-content"
+          }
+        >
+          <span>Read the case study</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
+            aria-hidden="true"
+          />
+        </a>
+      )}
     </div>
   );
 }

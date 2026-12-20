@@ -388,3 +388,13 @@ export const timelineOptions = [
   "3–6 months",
   "Flexible / still planning",
 ];
+
+/** Default social sharing card (1200x630 PNG) used when a page has no specific image. */
+export const defaultOgImage = {
+  url: "/brand/og-card.png",
+  width: 1200,
+  height: 630,
+  alt: "Thoram Group — Software that moves your business forward.",
+};
+
+export const defaultOgImagePath = "/brand/og-card.png";

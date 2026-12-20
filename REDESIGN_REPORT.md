@@ -2,7 +2,7 @@
 
 **Date:** 19 December 2026
 **Scope:** customer-facing website in `thoramagency/`
-**Status:** implemented and built locally; uncommitted and undeployed
+**Status:** implemented, built locally and pushed to `origin/master`; undeployed
 **Companion documents:** [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) · [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md) · [`ASSET_REQUIREMENTS.md`](./ASSET_REQUIREMENTS.md) · [`asset-originals/README.md`](./asset-originals/README.md)
 
 ---
@@ -13,12 +13,12 @@ The customer-facing site was rebuilt inside the existing Next.js 14.2.29 App Rou
 
 - a product-led homepage with a two-column hero, manual product selector, selected-client strip, open-layout impact figures, product showcase, illustrated services bento, featured case studies, dark process section, packages, differentiators, approved testimonials, FAQ and a dark closing CTA;
 - redesigned Products, Services, Case Studies, Contact, About, Careers, Resources, Insights, Privacy, Terms, Login and Signup pages, plus a new Not Found page, error boundary, sitemap and robots file;
-- ten preserved product routes, five canonical service routes with documented aliases, five case-study routes, three package definitions and URL-driven case-study filtering;
+- ten preserved product routes plus a new eleventh route for Vibe Coding Codex, five canonical service routes with documented aliases, five case-study routes, three package definitions and URL-driven case-study filtering;
 - a single authoritative data layer under `src/data/` and one place for contact details, packages, statistics, process and FAQ;
 - an honest lead-submission flow that keeps the existing Supabase + WhatsApp mechanism, reports “submitted but unconfirmed” when sync cannot be verified, and never claims success it cannot prove;
 - redacted, cropped product screenshots with originals preserved outside `public/`.
 
-**Final local checks:** TypeScript passes, lint passes with 0 errors and 10 expected `no-img-element` warnings, production build succeeds with **54/54 static pages** and the same 10 warnings, and a 142-combination headless-Chrome QA run reported **0 flagged problems**. The final screenshot redaction pass was applied after that QA run; the production build was re-run afterwards (see §12). Nothing was committed, pushed or deployed.
+**Final local checks:** TypeScript passes, lint passes with 0 errors and 10 expected `no-img-element` warnings, and the production build succeeds with **55/55 static pages** and the same 10 warnings. The 142-combination headless-Chrome QA run (before the screenshot redaction pass) reported **0 flagged problems**. Follow-up checks after the live-site captures and Vibe Coding Codex addition cover the homepage, Products listing, product and case-study pages, mobile overflow, gallery dialog and metadata. The work has been committed and pushed to `origin/master` at the owner's request; nothing has been deployed (see §12).
 
 ---
 
@@ -28,10 +28,10 @@ The customer-facing site was rebuilt inside the existing Next.js 14.2.29 App Rou
 | --- | --- |
 | No framework migration or separate app | Existing Next.js 14.2.29 App Router, React 18, TypeScript, Tailwind, Framer Motion, Recharts, Supabase and Firebase remain |
 | No backend functionality removed | Auth, admin leads console, portal, Firebase helpers, Supabase CRM functions and existing auth context remain in place; untouched files are listed in §4.4 |
-| No broken routes, links, forms or auth | All 10 product routes, five case-study URLs, service aliases, `/portfolio` redirect, login/signup and portal/admin routes remain; checks in §12 |
+| No broken routes, links, forms or auth | All 10 original product routes plus the new Vibe Coding Codex route, five case-study URLs, service aliases, `/portfolio` redirect, login/signup and portal/admin routes remain; checks in §12 |
 | No exposed secrets introduced | No secret was added; pre-existing hardcoded fallbacks and workflow values are flagged in `CONTENT_AUDIT.md` §7 for the owner to rotate/remove |
 | Unrelated admin/portal software untouched | `admin/`, `portal/`, `context/`, `lib/firebase.ts`, `lib/tokens.ts`, `lib/utils.ts` and `data/articles.ts` were not rewritten |
-| No deploy, commit or push | Project is not a git repository; no deployment performed |
+| Committed/pushed only when asked | After local delivery the owner asked for a push; the redesign was pushed to `origin/master`. A follow-up commit carries the Vibe Coding Codex addition, live-site screenshots and branded social card. Nothing has been deployed |
 | No invented products, customers, testimonials, statistics, prices or live data | All public content comes from the supplied project data or is explicitly qualified; legacy figures are flagged, not endorsed |
 | Preserve existing logo | All existing logo files remain; no mark was redrawn |
 | British English and restrained motion | Copy and interaction rules follow `DESIGN_SYSTEM.md`; motion honours `prefers-reduced-motion` |
@@ -49,8 +49,9 @@ Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software
 ### Products
 
 - `/products` lists live platforms first and productised solutions second, with a comparison note.
-- `/products/[id]` preserves all ten IDs: `eduthoram-os`, `proptech-crm` (Scale Wealth), `careflow-suite`, `directstay-engine`, `manna-mobile` (Manna Bible), `growth-os`, `ai-sales-engine`, `conversion-lab`, `brand-visibility`, `automation-studio`.
-- Three live products have screenshots and demo links where verified; the seven productised solutions use code-drawn illustrations and are labelled as productised solutions.
+- `/products/[id]` preserves all ten original IDs (`eduthoram-os`, `proptech-crm` (Scale Wealth), `careflow-suite`, `directstay-engine`, `manna-mobile` (Manna Bible), `growth-os`, `ai-sales-engine`, `conversion-lab`, `brand-visibility`, `automation-studio`) and adds `vibe-coding-codex` (Vibe Coding Codex, live product, demo `https://vibecodingcodex.com`) at the owner's direction. The homepage hero selector keeps the five established platforms; the homepage showcase and Products listing include Vibe Coding Codex.
+- Four live products now have real screenshots and demo links where verified; the seven productised solutions use code-drawn illustrations and are labelled as productised solutions.
+- New live-site assets: EduThoramOS landing hero (`public/products/eduthoram-website.png`) leads the EduThoramOS gallery and case study; three Vibe Coding Codex captures (`public/products/vibecoding-*.png`) fill its gallery; branded 1200×630 social card `public/brand/og-card.png` backs metadata across pages.
 - Detail pages include breadcrumbs, positioning, problem/outcome, benefits, gallery or illustration, verified metrics only where supplied, FAQ, related products and CTAs “Try the live demo ↗” (where a demo exists) and “View product details →”.
 
 ### Services
@@ -87,7 +88,7 @@ Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software
 
 ### Global chrome and utilities
 
-- Sticky header with 80 px → 68 px compact state on scroll, Products dropdown listing all ten products, accessible mobile navigation drawer with focus trap, Escape and focus restoration.
+- Sticky header with 80 px → 68 px compact state on scroll, Products dropdown listing all eleven products, accessible mobile navigation drawer with focus trap, Escape and focus restoration.
 - Skip-to-content link, dark footer with existing logo, product/service/case-study/company links, contact details, dynamic copyright year, privacy/terms links and back-to-top.
 - Floating WhatsApp button (48–56 px, no pulse, safe-area insets) linking to `+234 906 791 4511` with an accessible label.
 
@@ -100,7 +101,7 @@ Hero copy: eyebrow “Product engineering & technology studio”, H1 “Software
 **Data layer**
 
 - `src/data/site.ts` — company details, navigation, packages, statistics, process, differentiators, FAQ
-- `src/data/products.ts` — ten products, images/illustrations, benefits, FAQs, demo/case-study links
+- `src/data/products.ts` — eleven products, images/illustrations, benefits, FAQs, demo/case-study links
 - `src/data/showcase.ts` — five homepage showcase entries
 - `src/data/services.ts` — five services, aliases, deliverables, technical notes, FAQs
 - `src/data/caseStudies.ts` — five case studies, categories, galleries, related-study rules
@@ -163,7 +164,7 @@ Not rewritten during the redesign: `src/app/admin/leads/page.tsx`, `src/app/port
 
 | Function | Status |
 | --- | --- |
-| All 10 product routes | Preserved; build output lists all 10 |
+| All 10 original product routes + new Vibe Coding Codex route | Preserved; build output lists all 11 |
 | 5 case-study routes | Preserved |
 | Service routes and legacy aliases | Preserved; canonical tags verified |
 | `/portfolio` | Client-side redirect to `/case-studies` retained |
@@ -224,12 +225,12 @@ Implemented and checked:
 
 ## 9. Performance summary
 
-- **Static export:** `output: 'export'`, `images.unoptimized: true`; build produces 54 static pages.
+- **Static export:** `output: 'export'`, `images.unoptimized: true`; build produces 55 static pages.
 - **Fonts:** Geist is self-hosted through the `geist` package (no third-party Google Fonts request).
 - **Server components by default:** client components are limited to interactive islands (header, mobile navigation, product selector, gallery/dialog, case-study filters, FAQ, scroll reveal, forms, WhatsApp/showcase pieces).
 - **Images:** below-fold gallery and thumbnail images use `loading="lazy"` and `decoding="async"`; intrinsic `width`/`height` set to prevent layout shift; hero product visual uses priority loading where applicable.
 - **Build first-load JS (from route table):** homepage 119 kB, products 110 kB, product detail 115 kB, services 112 kB, case studies 119 kB, case-study detail 114 kB, contact 131 kB, about 96 kB; admin/portal remain heavier (255/258 kB) and are not customer-facing entry points.
-- **Images:** PNG screenshots total roughly 1.5 MB across the site, loaded lazily; converting to WebP/AVIF is recommended in `ASSET_REQUIREMENTS.md` §3.
+- **Images:** PNG screenshots total roughly 2.2 MB across `public/case-studies/` and `public/products/`, loaded lazily (the 1200×630 social card is about 225 KB and is not rendered on pages); converting screenshots to WebP/AVIF is recommended in `ASSET_REQUIREMENTS.md` §3.
 - **Not measured:** real Lighthouse scores, real-device LCP/CLS/INP and bandwidth tests were not run in this environment. Ten `no-img-element` lint warnings remain because static export disables Next image optimisation.
 
 ---
@@ -237,10 +238,10 @@ Implemented and checked:
 ## 10. SEO summary
 
 - Page-level metadata with unique titles and descriptions; homepage canonical `https://thoramgroup.com`; page-level canonicals elsewhere (root canonical removed to stop `/case-studies` inheriting the homepage canonical).
-- Open Graph and Twitter metadata on indexable pages; product and case-study pages use their own screenshot as the social image where available, otherwise `/icon.png` (square fallback; a dedicated 1200×630 card is requested in `ASSET_REQUIREMENTS.md`).
-- `sitemap.xml` lists 34 URLs; `robots.txt` generated; 404, login and signup are `noindex`.
+- Open Graph and Twitter metadata on indexable pages. A branded 1200×630 card (`/brand/og-card.png`) is the default image on pages without their own visual and is explicit in every page's metadata; product and case-study pages use their own screenshot where available. Twitter uses `summary_large_image` with the brand card.
+- `sitemap.xml` lists 35 URLs; `robots.txt` generated; 404, login and signup are `noindex`.
 - JSON-LD only where factual: `Organization` + `WebSite` on the homepage; `BreadcrumbList` on product, service, case-study and insight detail pages. No fabricated reviews, ratings, prices or FAQ schema.
-- Legacy URLs preserved (10 products, 5 case studies, legacy service aliases, `/portfolio` redirect, insights, privacy, terms, careers, resources).
+- Legacy URLs preserved (10 original products, 5 case studies, legacy service aliases, `/portfolio` redirect, insights, privacy, terms, careers, resources) plus the new `/products/vibe-coding-codex`.
 - Semantic HTML, descriptive link text, image alt text and heading hierarchy support crawlability.
 
 ---
@@ -253,7 +254,7 @@ Full register: [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md). Key points:
 
 - **Two WhatsApp numbers:** all public links now use **+234 906 791 4511**. The legacy number is no longer emitted anywhere in the site or documentation. Owner must confirm the line and retire/redirect the old number in external listings.
 - **Scale Wealth vs D-Wealth:** treated as two separate platforms — Scale Wealth (`proptech-crm`) is the real-estate CRM; D-Wealth Global/DGNCrm is the admissions CRM with demo `https://dgncrm.com` and no product-catalogue route. Owner must approve the naming and decide whether D-Wealth becomes a catalogue product.
-- **Nissie Shelters and D-Wealth in the showcase:** included as client platforms with case-study links; only the 10 catalogue products have product routes.
+- **Nissie Shelters and D-Wealth in the showcase:** included as client platforms with case-study links; only catalogue product records have product routes. Vibe Coding Codex was added as an eleventh catalogue product with its own route, listing card and showcase entry (no case study, as none was supplied).
 - **Testimonials:** only the five role-attributed quotes already embedded in case studies are shown, linked to their case studies. No standalone or invented testimonials.
 - **Packages:** names, timelines and deliverables preserved; no prices; no “Most Popular” label. Legacy “$2,500 loops” pricing references were ignored.
 - **Careers/resources:** rewritten without invented vacancies, guides or email gates.
@@ -263,6 +264,7 @@ Full register: [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md). Key points:
 - 100% client ownership; 15,000+ study sessions logged; 3.8× inquiry conversion lift; 48 hrs proposal turnaround; 12,000+ student records managed; 30 sec report card computation.
 - Case-study impact statements including “Over ₦800M+ in real estate deal pipelines and sales revenue goals actively tracked”, “500+ active student visa and university application pipelines”, and other quantified outcomes.
 - Package delivery windows (7–10, 10–14, 14–21 days).
+- Vibe Coding Codex's own published product facts (14 graded missions, 68 modules across 8 tracks, six grading dimensions, 8+ MCP blueprints, Verified AI Talent Network) and the illustrative figures inside the EduThoramOS landing-page capture (“₦85,000.00 payment received”, “96% today’s attendance”). Vibe’s and EduThoramOS’s live-site pricing tiers are deliberately not republished.
 - Legacy insight article claims (“10x inbound”, “double your conversion”, “70% volume cut”) carried verbatim and flagged.
 - Privacy and Terms last-updated date (7 July 2026) and legal sufficiency require owner/legal review.
 
@@ -270,6 +272,7 @@ Full register: [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md). Key points:
 
 - Case-study constraints and design/engineering decisions are absent for all five studies; those template sections are omitted and recorded as required content.
 - Seven productised solutions lack screenshots and demo links; Nissie Shelters lacks screenshots; Scale Wealth lacks a confirmed demo URL.
+- A dedicated branded social card now exists (`/brand/og-card.png`); only optional per-product cards remain.
 - No verified social profiles exist, so no social links are rendered.
 - Client logos are typographic placeholders until files and permission are supplied.
 
@@ -293,7 +296,7 @@ Full register: [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md). Key points:
 | --- | --- | --- |
 | TypeScript | `cmd /c "npx tsc --noEmit"` | Passed, no output |
 | Lint | `cmd /c "npm run lint"` | Passed: 0 errors, 10 `@next/next/no-img-element` warnings |
-| Production build | `cmd /c "npm run build"` | Passed: **54/54 static pages** generated, 10 `no-img-element` warnings, 0 errors |
+| Production build | `cmd /c "npm run build"` | Passed: **55/55 static pages** generated, 10 `no-img-element` warnings, 0 errors |
 
 The lint script was repaired during the redesign: the original `eslint.config.mjs` imported `eslint/config` under ESLint 8.57.1 and failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. It was replaced by `.eslintrc.json` and `next lint`.
 
@@ -304,10 +307,15 @@ The lint script was repaired during the redesign: the original `eslint.config.mj
 - Form tests used mocked/blocked network only — **no real enquiry was sent**. Verified: package/service/product prefill, 8 labelled fields, autocomplete attributes, 16 px inputs, empty and invalid-email validation with focus movement, double-submit guard, blocked Supabase → honest “unconfirmed” state with WhatsApp/mailto fallbacks, one local lead stored in `thoram_crm_leads_v2`.
 - Static checks: `/portfolio` redirects to `/case-studies`; 404 page renders with header/footer and `noindex`; sitemap and robots are valid; `/services/web-engineering` canonical resolves to `/services/customer-platforms`; homepage canonical is `https://thoramgroup.com`.
 
-### Final asset pass (after that QA run)
+### Follow-up asset and product pass (19 December 2026)
 
-- 12 screenshots replaced, one duplicate removed, image dimensions updated in `products.ts`, `caseStudies.ts` and `showcase.ts`, and the production build re-run successfully (54/54, 0 errors).
-- The 142-combination browser suite was **not** repeated after the asset pass. A three-page visual spot-check was run against the rebuilt export (`/case-studies/scalewealth-crm`, `/products/eduthoram-os`, `/case-studies/manna-bible`): all gallery images loaded at their new intrinsic sizes (1024×469, 1024×454, 1024×466), there were no broken images, no console errors and no horizontal overflow. The change was limited to image files, intrinsic dimensions and removal of one gallery item; a final visual pass on the remaining gallery pages is still recommended before deployment.
+- **Live-site captures:** headless Chrome (1440 px viewport, no browser chrome) captured the public landing pages of `eduthoramos.web.app` and `vibecodingcodex.com`. Four images were cropped into `public/products/`: `eduthoram-website.png` (1440×674), `vibecoding-home.png` (1440×718), `vibecoding-grading.png` (1440×836) and `vibecoding-missions.png` (1440×700). Only public marketing pages were accessed; no logged-in accounts were opened.
+- **Vibe Coding Codex added** as an eleventh product (`/products/vibe-coding-codex`, live demo `https://vibecodingcodex.com`), with three real screenshots, product copy drawn from its public site, a Products listing card and a sixth homepage showcase tab. No case study was fabricated; the showcase and hero hide the case-study link when absent. The hero selector still shows the five established platforms via `heroShowcaseItems`, while the Products listing shows four live products in a two-column grid. The commercial-information aside now renders even for products without integrations/tech.
+- **EduThoramOS refreshed:** the new live landing hero leads the EduThoramOS product gallery and case study and is its OG image.
+- **Branding:** `public/brand/og-card.png` (1200×630, Geist typography, real product captures, existing logo) created and wired as the default OG/Twitter image on all indexable pages; Twitter cards on the homepage, About, layout defaults and other index pages now use `summary_large_image`.
+- **Build re-run:** TypeScript and lint pass; production build succeeds with **55/55 static pages**, 10 `no-img-element` warnings, 0 errors. Sitemap contains 35 URLs and includes `/products/vibe-coding-codex`.
+- **Targeted browser QA after the follow-up:** 36 checks. 34 passed on the first run; the two flags on `/products/eduthoram-os` (broken-image snapshot taken before lazy images had loaded, and the known static-server RSC prefetch message) cleared on an isolated re-test after waiting for lazy images: 0 broken images, no overflow (`scrollWidth` 1265 ≤ 1280), all gallery images loaded at their dimensions. Verified passing: homepage 5 hero tabs / 6 showcase tabs, selecting Vibe Coding Codex renders the right panel with demo + product links and no fake case-study link; no overflow or console errors on home, Products and Vibe page (1280 desktop and 375 mobile); Products listing shows 4 live cards including Vibe; Vibe gallery dialog opens with 3 images and closes on Escape; Vibe OG image uses its homepage capture; EduThoramOS product has 5 gallery images led by the landing hero; EduThoramOS case study OG updated; About/Services/other pages carry the `/brand/og-card.png` OG + Twitter tags. Visual spot-checks of the new hero shot, Vibe product page, Products live grid and homepage Vibe panel looked correct. The full 142-combination suite was **not** repeated after this follow-up.
+- **Repository:** changes committed and pushed to `origin/master` at the owner's request; `asset-originals/` stays git-ignored because it contains unredacted personal data.
 
 ### Not tested / limitations
 
@@ -328,7 +336,9 @@ The screenshot audit is fully documented in [`ASSET_REQUIREMENTS.md`](./ASSET_RE
 - D-Wealth screenshots were cropped to remove browser chrome; the account name and avatars were removed (1024×444 and 1024×460).
 - Scale Wealth greeting and sidebar names were redacted; the former `scalewealth-pipeline.png` was found to be a duplicate of the sourcing screen and removed from galleries pending a real pipeline capture.
 - Manna Bible greeting, profile photo, community author identity and notification badge were redacted (1024×466/467).
-- Unredacted originals are preserved in `asset-originals/case-studies/` and must not be published.
+- Four new live-site captures (EduThoramOS landing hero and three Vibe Coding Codex screens) were taken at 1440 px with no chrome or personal data; they are stored in `public/products/`.
+- A branded 1200×630 Open Graph/Twitter card was composed in `public/brand/og-card.png` from the existing logo, real product captures and Geist typography.
+- Unredacted originals are preserved in `asset-originals/case-studies/` (git-ignored) and must not be published.
 
 ---
 

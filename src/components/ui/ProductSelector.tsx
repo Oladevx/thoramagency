@@ -152,23 +152,25 @@ export function ProductSelector({ items, className }: ProductSelectorProps) {
                 />
               </a>
             )}
-            <a
-              href={current.caseStudyUrl}
-              className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-content-secondary transition-colors hover:text-brand"
-            >
-              <span>{current.caseStudyLabel}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
-                aria-hidden="true"
-              />
-            </a>
+            {current.caseStudyUrl && (
+              <a
+                href={current.caseStudyUrl}
+                className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-content-secondary transition-colors hover:text-brand"
+              >
+                <span>{current.caseStudyLabel ?? "Read the case study"}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
           </div>
         </div>
 
         <p className="mt-2.5 text-xs leading-relaxed text-content-muted">
           {current.visual === "lead-routing"
             ? "Workflow illustration — no public screenshot is available for this client platform."
-            : "Product screenshots from delivered Thoram Group work."}
+            : "Screenshots from live Thoram Group products and delivered client work."}
         </p>
       </div>
     </div>

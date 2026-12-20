@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FinalCTA } from "@/components/FinalCTA";
 import { articles } from "@/data/articles";
+import { defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Insights — Engineering, Automation & Growth Notes",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "Articles and practical guides on software engineering, automation and growth.",
     url: "/insights",
+    images: [defaultOgImage],
   },
 };
 

@@ -20,23 +20,25 @@ export interface ShowcaseItem {
   visual: "screenshots" | "lead-routing";
   demoUrl?: string;
   productUrl?: string;
-  caseStudyUrl: string;
-  caseStudyLabel: string;
+  /** Omitted for live products that do not yet have a published case study. */
+  caseStudyUrl?: string;
+  caseStudyLabel?: string;
 }
 
 const eduthoram = productById["eduthoram-os"];
 const manna = productById["manna-mobile"];
 const scalewealth = productById["proptech-crm"];
+const vibe = productById["vibe-coding-codex"];
 
-if (!eduthoram || !manna || !scalewealth) {
+if (!eduthoram || !manna || !scalewealth || !vibe) {
   throw new Error("Core product data is missing from src/data/products.ts");
 }
 
 /**
- * Five verified products and client platforms for the homepage hero,
- * client strip and product showcase. Three entries are derived directly
- * from the product catalogue; the other two are existing client platforms
- * documented in the case studies.
+ * Live products and client platforms for the homepage hero, client strip
+ * and product showcase. Four entries are derived directly from the product
+ * catalogue; the other two are existing client platforms documented in the
+ * case studies.
  */
 export const showcaseItems: ShowcaseItem[] = [
   {
@@ -174,7 +176,30 @@ export const showcaseItems: ShowcaseItem[] = [
     caseStudyUrl: "/case-studies/dwealth-crm",
     caseStudyLabel: "D-Wealth CRM case study",
   },
+  {
+    id: "vibe-coding-codex",
+    name: vibe.name,
+    category: "AI engineering learning platform",
+    kindLabel: "Live product",
+    positioning: vibe.tagline,
+    problem:
+      "Most AI coding resources stop at tutorials and toy demos, leaving builders without a structured path from prompt to deployed product.",
+    outcome:
+      "Graded build missions, a browser workspace, reference codex and a live AI grading engine now take builders from brief to live deployment.",
+    benefits: vibe.benefits.slice(0, 5),
+    metrics: [
+      { value: "14", label: "Graded build missions" },
+      { value: "68", label: "Modules across 8 tracks" },
+    ],
+    images: vibe.images,
+    visual: "screenshots",
+    demoUrl: vibe.demoUrl,
+    productUrl: `/products/${vibe.id}`,
+  },
 ];
+
+/** The five established platforms prioritised in the homepage hero. */
+export const heroShowcaseItems = showcaseItems.slice(0, 5);
 
 export const showcaseById = Object.fromEntries(
   showcaseItems.map((item) => [item.id, item])

@@ -70,13 +70,19 @@ export const caseStudiesData: CaseStudy[] = [
     featured: true,
     serviceId: "business-systems",
     image: {
-      src: "/case-studies/eduthoram-dashboard.png",
-      alt: "EduThoramOS school operations dashboard",
-      width: 1024,
-      height: 454,
+      src: "/products/eduthoram-website.png",
+      alt: "EduThoramOS public website hero — Your entire school, in one place.",
+      width: 1440,
+      height: 674,
     },
     liveUrl: "https://eduthoramos.web.app",
     gallery: [
+      {
+        src: "/products/eduthoram-website.png",
+        alt: "EduThoramOS public website hero — Your entire school, in one place.",
+        width: 1440,
+        height: 674,
+      },
       {
         src: "/case-studies/eduthoram-dashboard.png",
         alt: "EduThoramOS school operations dashboard",

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { CaseStudiesExplorer } from "@/components/CaseStudiesExplorer";
 import { FinalCTA } from "@/components/FinalCTA";
 import { caseStudiesData } from "@/data/caseStudies";
+import { defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Case Studies — Real Products, Measurable Outcomes",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Real products. Measurable outcomes. See the challenge, solution and results behind platforms built by Thoram Group.",
     url: "/case-studies",
+    images: [defaultOgImage],
   },
 };
 

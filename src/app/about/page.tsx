@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { FinalCTA } from "@/components/FinalCTA";
-import { differentiators, processStages, siteConfig } from "@/data/site";
+import { differentiators, processStages, siteConfig, defaultOgImage, defaultOgImagePath } from "@/data/site";
 import { servicesData } from "@/data/services";
 import { showcaseItems } from "@/data/showcase";
 import { caseStudiesData } from "@/data/caseStudies";
@@ -22,12 +22,14 @@ export const metadata: Metadata = {
     description:
       "We build business systems, customer platforms, mobile apps and AI automation around how your organisation actually works. Lagos, Nigeria · Working Globally.",
     url: "/about",
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "About Thoram Group",
     description:
       "A product engineering and technology studio. Lagos, Nigeria · Working Globally.",
+    images: [defaultOgImagePath],
   },
 };
 

@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { AuthProvider } from "@/context/AuthContext";
-import { siteConfig } from "@/data/site";
+import { defaultOgImage, defaultOgImagePath, siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -40,20 +40,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: "Thoram Group — Product Engineering & Technology Studio",
     description: siteConfig.description,
-    images: [
-      {
-        url: "/icon.png",
-        width: 512,
-        height: 512,
-        alt: "Thoram Group",
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Thoram Group — Product Engineering & Technology Studio",
     description: siteConfig.description,
-    images: ["/icon.png"],
+    images: [defaultOgImagePath],
   },
   robots: {
     index: true,

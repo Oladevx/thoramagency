@@ -311,9 +311,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       </Section>
 
       {/* Integrations, technology & commercial information */}
-      {(hasIntegrations || hasTech) && (
-        <Section tone="white" aria-labelledby="commercial-heading">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+      <Section tone="white" aria-labelledby="commercial-heading">
+        <div
+          className={
+            hasIntegrations || hasTech
+              ? "grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16"
+              : "max-w-2xl"
+          }
+        >
+          {(hasIntegrations || hasTech) && (
             <div className="grid gap-9 sm:grid-cols-2">
               {hasIntegrations && (
                 <div>
@@ -357,6 +363,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               )}
             </div>
+          )}
 
             <aside
               className="rounded-2xl border border-line bg-surface-secondary p-6 sm:p-7"
@@ -387,9 +394,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 .
               </p>
             </aside>
-          </div>
-        </Section>
-      )}
+        </div>
+      </Section>
 
       {/* Case study or testimonial */}
       {caseStudy && (

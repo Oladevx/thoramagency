@@ -141,6 +141,12 @@ export const products: Product[] = [
     ],
     images: [
       {
+        src: "/products/eduthoram-website.png",
+        alt: "EduThoramOS public website hero — Your entire school, in one place.",
+        width: 1440,
+        height: 674,
+      },
+      {
         src: "/case-studies/eduthoram-dashboard.png",
         alt: "EduThoramOS school operations dashboard",
         width: 1024,
@@ -398,6 +404,111 @@ export const products: Product[] = [
     timelineNote:
       "Mobile builds are typically quoted at 14–21 days under our Mobile App & AI Automation package. Final timelines are confirmed in your proposal.",
     illustration: "mobile",
+  },
+  {
+    id: "vibe-coding-codex",
+    name: "Vibe Coding Codex",
+    category: "AI Engineering Education Platform",
+    targetIndustry:
+      "Developers, technical teams and organisations adopting AI-assisted software development",
+    kind: "live",
+    kindLabel: "Live product",
+    tagline: "A practice ground for building real software with AI.",
+    positioning:
+      "A mission-based learning platform that takes builders from prompt to deployed product through a browser workspace, reference codex and automated grading.",
+    description:
+      "Vibe Coding Codex is a practice ground for AI software builders. Instead of stopping at tutorials, it guides learners through graded build missions with a browser-based workspace, prompt library, MCP blueprints, reference codex and a live AI grading engine. The platform is aimed at developers using tools such as Claude Code, Cursor and other AI coding assistants.",
+    problem:
+      "Most AI coding tutorials stop at toy demos. Builders need a structured path that shows them how to plan, build, review and deploy real applications with AI tools.",
+    howItWorks: [
+      {
+        title: "Start a build mission",
+        description:
+          "Choose a mission and work through the brief, build, grade and deploy stages, starting with Mission 01.",
+      },
+      {
+        title: "Build in the browser workspace",
+        description:
+          "Write and preview code in the workspace IDE, using the Prompt Library, AI frameworks and MCP blueprints as reference material.",
+      },
+      {
+        title: "Grade against engineering dimensions",
+        description:
+          "Run automated grading that reviews prompt quality, security, code and type conformance, UI/UX and deployment readiness.",
+      },
+      {
+        title: "Deploy and showcase",
+        description:
+          "Ship finished projects to a live URL and build a verified builder profile through graded mission output.",
+      },
+    ],
+    benefits: [
+      "14 graded build missions that take projects from brief to live deployment",
+      "Browser-based workspace IDE with file explorer and live preview sandbox",
+      "Prompt Library covering Claude, Cursor, GitHub Copilot and other AI coding tools",
+      "Codex reference library, AI frameworks and 8+ MCP blueprints",
+      "Live AI grading engine with feedback across six engineering dimensions",
+    ],
+    capabilities: [
+      {
+        title: "Graded build missions",
+        description:
+          "Fourteen flagship missions, from a developer portfolio and prompt vault to an e-commerce storefront and a custom MCP task server.",
+      },
+      {
+        title: "Browser workspace IDE",
+        description:
+          "A browser-based code editor with file explorer and live preview sandbox for building inside the lesson flow.",
+      },
+      {
+        title: "Prompt Library",
+        description:
+          "Production-ready prompts for Claude, Cursor, GitHub Copilot, ChatGPT and other AI coding tools, filterable by category, tool and difficulty.",
+      },
+      {
+        title: "Codex library",
+        description:
+          "Reference documentation systems covering AI-assisted engineering, prompt engineering, visual frameworks and terminology.",
+      },
+      {
+        title: "MCP registry and utilities",
+        description:
+          "1-click MCP blueprints plus a System Prompt Analyzer, AI Frameworks Library and Gauntlet Debugger for day-to-day building.",
+      },
+      {
+        title: "Live AI grading engine",
+        description:
+          "Automated review of mission output across six engineering dimensions, with actionable feedback before deployment.",
+      },
+    ],
+    images: [
+      {
+        src: "/products/vibecoding-home.png",
+        alt: "Vibe Coding Codex homepage — Stop watching tutorials. Start shipping real AI apps.",
+        width: 1440,
+        height: 718,
+      },
+      {
+        src: "/products/vibecoding-grading.png",
+        alt: "Vibe Coding Codex live AI mission grading engine",
+        width: 1440,
+        height: 836,
+      },
+      {
+        src: "/products/vibecoding-missions.png",
+        alt: "Vibe Coding Codex flagship build missions, including the custom MCP task server",
+        width: 1440,
+        height: 700,
+      },
+    ],
+    demoUrl: "https://vibecodingcodex.com",
+    integrations: [],
+    tech: [],
+    pricingNote:
+      "Plans and current pricing for Vibe Coding Codex are published on vibecodingcodex.com.",
+    timelineNote:
+      "Vibe Coding Codex is self-serve: create an account and begin with Mission 01, which the platform lists as free.",
+    illustration: "automation",
   },
 
   /* ── Productised solutions (existing catalogue, awaiting public case studies) */

@@ -11,6 +11,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { FinalCTA } from "@/components/FinalCTA";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { liveProducts, solutionProducts } from "@/data/products";
+import { defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Products — Live Platforms & Productised Solutions",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     description:
       "Live platforms and productised solutions for schools, real estate, healthcare, hospitality, mobile and operations teams.",
     url: "/products",
+    images: [defaultOgImage],
   },
 };
 
@@ -61,10 +63,10 @@ export default function ProductsPage() {
           id="live-products-heading"
           eyebrow="Live products and client platforms"
           title="Built, launched and in use."
-          description="These three products have real screenshots and delivered results you can review in our case studies."
+          description="Production platforms with real screenshots, live demos where available and case studies for delivered client work."
           className="max-w-2xl"
         />
-        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-2">
           {liveProducts.map((product) => (
             <ScrollReveal key={product.id}>
               <ProductCard product={product} />
@@ -130,7 +132,7 @@ export default function ProductsPage() {
           {[
             {
               title: "Live product",
-              text: "A platform already operating in production with published screenshots and case-study evidence. You can try available demos before talking to us.",
+              text: "A platform already operating in production. Most have published screenshots and case-study evidence, and you can try available demos before talking to us.",
               badge: "Live product",
               tone: "success" as const,
             },

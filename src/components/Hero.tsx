@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { ProductSelector } from "@/components/ui/ProductSelector";
 import { ClientLogoStrip } from "@/components/ClientLogoStrip";
-import { showcaseItems } from "@/data/showcase";
+import { heroShowcaseItems } from "@/data/showcase";
 
 /** Homepage hero: headline + manual product switcher (works without JS for the first product). */
 export function Hero() {
@@ -58,7 +58,7 @@ export function Hero() {
 
           {/* Product selector */}
           <div className="min-w-0">
-            <ProductSelector items={showcaseItems} />
+            <ProductSelector items={heroShowcaseItems} />
           </div>
         </div>
       </Container>

@@ -12,7 +12,7 @@ import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/FinalCTA";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { showcaseItems } from "@/data/showcase";
-import { siteConfig } from "@/data/site";
+import { siteConfig, defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Thoram Group — Product Engineering & Technology Studio",
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     description:
       "Software that moves your business forward. Business systems, customer platforms, mobile apps and AI automation from Thoram Group.",
     url: "/",
+    images: [defaultOgImage],
   },
 };
 

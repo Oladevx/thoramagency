@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectEnquiryForm } from "@/components/contact/ProjectEnquiryForm";
+import { defaultOgImage } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Start a Project — Contact Thoram Group",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Share your project brief and receive a clear next step and a scoped written proposal. Lagos, Nigeria · Working Globally.",
     url: "/contact",
+    images: [defaultOgImage],
   },
 };
 

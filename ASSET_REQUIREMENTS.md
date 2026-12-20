@@ -37,13 +37,22 @@ Twelve files in `public/case-studies/`:
 | `manna-community.png` | 1024 × 466 | Manna Bible product + case study |
 | `manna-reflections.png` | 1024 × 466 | Manna Bible product + case study |
 
-**Galleries:** EduThoramOS 4 images, Scale Wealth 2, Manna Bible 4, D-Wealth 2. Nissie Ideal Shelters has no screenshots and uses a code-drawn `lead-routing` illustration.
+**Galleries:** EduThoramOS 5 images, Scale Wealth 2, Manna Bible 4, Vibe Coding Codex 3, D-Wealth 2. Nissie Ideal Shelters has no screenshots and uses a code-drawn `lead-routing` illustration.
+
+Four clean captures from live public product sites were added in `public/products/` on 19 December 2026:
+
+| File | Dimensions | Used by |
+| --- | --- | --- |
+| `eduthoram-website.png` | 1440 × 674 | EduThoramOS landing-page hero (`eduthoramos.web.app`); product gallery, case-study primary image, OG image |
+| `vibecoding-home.png` | 1440 × 718 | Vibe Coding Codex homepage hero (`vibecodingcodex.com`); product, showcase and OG image |
+| `vibecoding-grading.png` | 1440 × 836 | Vibe Coding Codex live AI mission grading engine section |
+| `vibecoding-missions.png` | 1440 × 700 | Vibe Coding Codex flagship missions section |
+
+**Branded social card supplied.** `public/brand/og-card.png` (1200 × 630, about 225 KB) composed from the existing logo mark, clean captures of Vibe Coding Codex and EduThoramOS, Geist typography and the brand palette. It is the default Open Graph and Twitter image on indexable pages; product and case-study pages use their own screenshot where available.
 
 **No client logo image files exist.** `ClientLogoStrip` therefore sets the five client names as typographic wordmarks and links each to its case study. No marks were recreated.
 
-**No dedicated social card exists.** The root metadata uses `/icon.png` (square) as the Open Graph and Twitter image. This is valid but not ideal for link previews.
-
-**Seven products have no screenshots** and use code-drawn illustrations: CareFlow Suite, DirectStay Engine, Growth OS, AI Sales Engine, Conversion Lab, Brand Visibility and Automation Studio.
+**Seven products have no screenshots** and use code-drawn illustrations: CareFlow Suite, DirectStay Engine, Growth OS, AI Sales Engine, Conversion Lab, Brand Visibility and Automation Studio. Vibe Coding Codex, added as the eleventh product, has three clean live-site captures.
 
 ---
 
@@ -73,6 +82,8 @@ Every supplied screenshot was reviewed at full size and at 3–4× zoom on the a
 
 **Not changed:** the visible UI copy inside the screenshots (for example “No school buses registered yet” on the transport screen). It is genuine empty-state copy, not fabricated data.
 
+**Live-site captures (19 December 2026):** `public/products/eduthoram-website.png` and the three `vibecoding-*.png` files were captured with headless Chrome at 1440 px wide. They show public marketing pages only (no logged-in accounts were opened), have no browser tabs, address bar, OS taskbar, notifications or personal data, and are cropped to the relevant section. Sample figures inside those public pages (for example “₦85,000.00 payment received” and “96%” on the EduThoramOS landing hero) are the product sites' own illustrative marketing content; they are flagged in `CONTENT_AUDIT.md` §3.
+
 ---
 
 ## 3. Required assets before launch
@@ -89,14 +100,14 @@ Every supplied screenshot was reviewed at full size and at 3–4× zoom on the a
 5. **Nissie Ideal Shelters assets and decision.** No screenshots exist. Either supply 2–3 clean captures (lead routing, property listings, enquiry flow) or confirm the illustration-only treatment. Decide whether Nissie needs a `/products/...` detail page; today it has a showcase entry and a case study.
 6. **D-Wealth CRM product page decision.** The CRM has a verified demo (`https://dgncrm.com`) and a case study, but no product detail route. Either add a product entry (name, positioning, features, demo, case study) or confirm that the case study is the only destination.
 7. **Screenshots for the seven solution products.** CareFlow Suite, DirectStay Engine, Growth OS, AI Sales Engine, Conversion Lab, Brand Visibility and Automation Studio currently use illustrations. Supply real UI captures or confirm that illustrations are the intended long-term treatment.
-8. **Social card.** A 1200 × 630 PNG or JPG with the logo and a short tagline for Open Graph/Twitter. Add to `public/og/` and reference it in `src/app/layout.tsx`; the current square icon is a fallback, not a designed card.
+8. **Social card — supplied.** `public/brand/og-card.png` (1200 × 630) is wired into metadata. Optional follow-up: per-product or per-case-study 1200 × 630 cards if the owner wants more tailored link previews.
 
 ### P2 — quality and maintenance
 
 9. **Case-study constraints and design decisions.** The detail template supports both, but no verified copy exists for any of the five studies, so the sections are omitted. Supply factual constraints (budget, timeline, compliance, legacy systems) and 2–3 real design/engineering decisions per study. Recorded in `CONTENT_AUDIT.md`.
 10. **Richer galleries.** Two to four additional clean screens per case study would make the portfolio more convincing. Use demo data, not live customer records.
 11. **Manna reflections content preference.** The screen shows a public sermon title and a public figure’s name. This is not private data, but the owner may prefer a neutral sample reflection for a marketing site.
-12. **Image compression.** The largest file is `manna-community.png` at roughly 435 KB; the folder totals about 1.5 MB. Convert to WebP or AVIF at quality ~80 (target under 150 KB each), keep the PNG originals in `asset-originals/`, and update the paths. The site uses `images.unoptimized` under static export, so there is no automatic Next.js optimisation.
+12. **Image compression.** Existing files total roughly 1.5 MB in `public/case-studies/` (largest `manna-community.png` at roughly 435 KB) plus about 0.75 MB in `public/products/`. Convert to WebP or AVIF at quality ~80 (target under 150 KB each), keep the PNG originals in `asset-originals/`, and update the paths. The site uses `images.unoptimized` under static export, so there is no automatic Next.js optimisation.
 13. **Unused legacy files.** `public/next.svg`, `vercel.svg`, `file.svg`, `globe.svg` and `window.svg` are not referenced by the redesign. Confirm and remove them at deployment. Keep all logo variants.
 14. **Icon refresh.** Confirm `favicon.ico`, `icon-192.png` and `apple-touch-icon.png` are exported from the current logo; replace only if the existing marks are out of date.
 
@@ -126,7 +137,9 @@ Every supplied screenshot was reviewed at full size and at 3–4× zoom on the a
 | Nissie screenshots + product-page decision | Nissie case study / showcase | Thoram Group | P1 | Missing |
 | D-Wealth product page decision | Products listing | Thoram Group | P1 | Missing |
 | Seven product screenshots | Product pages | Thoram Group | P1 | Missing (illustrations in use) |
-| 1200 × 630 social card | Link previews | Thoram Group | P1 | Missing (icon fallback) |
+| Branded 1200 × 630 social card | Link previews | Development | P1 | **Supplied** — `public/brand/og-card.png` |
+| Vibe Coding Codex screenshots + product page | Product page, showcase, listing | Owner / Development | P1 | **Supplied** (19 Dec 2026) — 3 live-site captures |
+| EduThoramOS live landing-page capture | Product gallery, case study, OG image | Owner / Development | P2 | **Supplied** (19 Dec 2026) — `public/products/eduthoram-website.png` |
 | Constraints + design decisions | Case-study detail pages | Thoram Group | P2 | Missing (sections omitted) |
 | WebP/AVIF derivatives | Performance | Development | P2 | Not started |
 | Legacy SVG cleanup | Deployment hygiene | Development | P2 | Pending confirmation |

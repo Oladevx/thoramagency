@@ -11,7 +11,7 @@ import { FinalCTA } from "@/components/FinalCTA";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { servicesData, getServiceFaqs } from "@/data/services";
 import { getCaseStudiesForServiceSlugs } from "@/data/caseStudies";
-import { generalFaqs } from "@/data/site";
+import { generalFaqs, defaultOgImage } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     description:
       "Business systems, customer platforms, mobile apps, AI and automation, and technical strategy — scoped in writing and built around how your organisation works.",
     url: "/services",
+    images: [defaultOgImage],
   },
 };
 
