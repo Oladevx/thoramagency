@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# unredacted asset sources (contain personal data; never publish)
+/asset-originals/

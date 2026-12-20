@@ -1,7 +1,18 @@
-import { articles } from "@/data/articles";
-import { ArrowLeft, BookOpen, Clock, Calendar } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Clock,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FinalCTA } from "@/components/FinalCTA";
+import { articles } from "@/data/articles";
+import { siteConfig } from "@/data/site";
 
 interface PageProps {
   params: {
@@ -10,151 +21,249 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return articles.map((art) => ({
-    slug: art.slug,
+  return articles.map((article) => ({
+    slug: article.slug,
   }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
-  const article = articles.find((art) => art.slug === params.slug);
-  if (!article) return {};
+export function generateMetadata({ params }: PageProps): Metadata {
+  const article = articles.find((item) => item.slug === params.slug);
+  if (!article) return { title: "Article not found" };
   return {
     title: `${article.title} — Thoram Insights`,
     description: article.excerpt,
+    alternates: { canonical: `/insights/${article.slug}` },
+    openGraph: {
+      type: "article",
+      title: `${article.title} — Thoram Group`,
+      description: article.excerpt,
+      url: `/insights/${article.slug}`,
+    },
   };
 }
 
-export default function ArticlePage({ params }: PageProps) {
-  const slug = params.slug;
-  const article = articles.find((art) => art.slug === slug);
-  const relatedArticles = articles.filter((art) => art.slug !== slug).slice(0, 3);
+type Block =
+  | { type: "h2" | "h3" | "p"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "code"; text: string };
 
-  if (!article) {
-    notFound();
+function parseContent(content: string, title: string): Block[] {
+  const blocks: Block[] = [];
+  const chunks = content
+    .split("\n\n")
+    .map((chunk) => chunk.trim())
+    .filter(Boolean);
+
+  for (const chunk of chunks) {
+    const headingMatch = chunk.match(/^(#{1,3})\s+([\s\S]+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const text = headingMatch[2].replace(/\s*\n\s*/g, " ").trim();
+      if (level === 1 && text === title) continue;
+      blocks.push({ type: level === 1 ? "h2" : level === 2 ? "h2" : "h3", text });
+      continue;
+    }
+    if (chunk.startsWith("```")) {
+      blocks.push({ type: "code", text: chunk.replace(/^```[a-zA-Z]*\n?/, "").replace(/```$/, "") });
+      continue;
+    }
+    if (/^[*-]\s/m.test(chunk)) {
+      const items = chunk
+        .split("\n")
+        .map((line) => line.replace(/^[*-]\s+/, "").replace(/^###\s+/, "").trim())
+        .filter((line) => line && !line.startsWith("---"));
+      if (items.length > 0) blocks.push({ type: "list", items });
+      continue;
+    }
+    if (chunk === "---") continue;
+    const text = chunk
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/\s*\n\s*/g, " ")
+      .trim();
+    if (text) blocks.push({ type: "p", text });
   }
 
-  // Parse paragraphs/markdown simply for presentation
-  const paragraphs = article.content
-    .split("\n\n")
-    .filter((p) => p.trim().length > 0);
+  return blocks;
+}
+
+export default function ArticlePage({ params }: PageProps) {
+  const article = articles.find((item) => item.slug === params.slug);
+  if (!article) notFound();
+
+  const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const blocks = parseContent(article.content, article.title);
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "Insights", item: `${siteConfig.url}/insights` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: `${siteConfig.url}/insights/${article.slug}`,
+      },
+    ],
+  };
 
   return (
-    <div className="min-h-screen bg-void py-24 px-6 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] rounded-full bg-orange-500/5 blur-[120px] pointer-events-none" />
+    <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
-      {/* Navigation header */}
-      <div className="max-w-6xl mx-auto mb-12 flex items-center justify-between border-b border-steel/30 pb-6 relative z-10">
-        <Link href="/" className="font-display text-body-lg font-bold text-ice">
-          Thoram<span className="text-orange-500">.</span>
-        </Link>
-        <Link href="/insights" className="text-body-sm text-frost hover:text-orange-500 transition-colors flex items-center gap-1.5 font-mono">
-          <ArrowLeft className="w-4 h-4" /> Back to Insights
-        </Link>
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10 flex flex-col lg:flex-row gap-12 items-start">
-        {/* Main Article Content */}
-        <article className="flex-1 max-w-3xl glass rounded-2xl p-6 md:p-10 border border-steel/60">
-          {/* Metadata */}
-          <div className="flex items-center gap-4 text-body-xs text-mist font-mono mb-6">
-            <span className="text-caption px-2.5 py-1 rounded bg-cyan-glow border border-cyan-border/30 text-orange-500">
-              {article.category}
-            </span>
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              {article.publishedAt}
-            </span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              {article.readTime}
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="font-display text-display-sm md:text-display-md font-extrabold text-ice mb-8 leading-snug">
-            {article.title}
-          </h1>
-
-          {/* Parsed body content */}
-          <div className="space-y-6 text-frost text-body-sm md:text-body-md leading-relaxed border-t border-steel/30 pt-8">
-            {paragraphs.map((p, idx) => {
-              const text = p.trim();
-
-              // Custom simple parser check order (most specific first)
-              if (text.startsWith("### ")) {
-                return (
-                  <h4 key={idx} className="font-display text-body-md font-semibold text-ice pt-2 mb-1">
-                    {text.replace(/^###\s+/, "")}
-                  </h4>
-                );
-              }
-              if (text.startsWith("## ")) {
-                return (
-                  <h3 key={idx} className="font-display text-body-lg font-bold text-ice pt-4 mb-2">
-                    {text.replace(/^##\s+/, "")}
-                  </h3>
-                );
-              }
-              if (text.startsWith("# ")) {
-                return (
-                  <h2 key={idx} className="font-display text-body-lg md:text-display-sm font-bold text-ice pt-4 mb-2">
-                    {text.replace(/^#\s+/, "")}
-                  </h2>
-                );
-              }
-              if (text.startsWith("`")) {
-                return (
-                  <pre key={idx} className="p-4 rounded-xl border border-steel/60 bg-graphite font-mono text-body-xs text-orange-500 overflow-x-auto my-6 leading-normal">
-                    <code>{text.replace(/`/g, "")}</code>
-                  </pre>
-                );
-              }
-              if (text.startsWith("*") || text.startsWith("-")) {
-                const items = text.split("\n");
-                return (
-                  <ul key={idx} className="list-disc pl-6 space-y-2 text-frost">
-                    {items.map((item, i) => (
-                      <li key={i}>{item.replace(/^[\*\-]\s*/, "")}</li>
-                    ))}
-                  </ul>
-                );
-              }
-
-              return <p key={idx} className="text-frost">{text}</p>;
-            })}
-          </div>
-        </article>
-
-        {/* Related Articles Sidebar */}
-        <aside className="w-full lg:w-80 flex-shrink-0 space-y-6">
-          <div className="glass rounded-xl p-5 border border-steel/60">
-            <h3 className="font-display text-body-md font-bold text-ice mb-4 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-orange-500" />
-              Related Insights
-            </h3>
-            
-            <div className="space-y-4">
-              {relatedArticles.map((rel) => (
-                <Link key={rel.slug} href={`/insights/${rel.slug}`} className="block group">
-                  <div className="p-3.5 rounded-lg border border-transparent hover:border-steel/60 hover:bg-steel/10 transition-all duration-300">
-                    <span className="text-[9px] text-orange-500 font-mono uppercase block mb-1">
-                      {rel.category}
-                    </span>
-                    <h4 className="text-body-xs font-bold text-ice group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
-                      {rel.title}
-                    </h4>
-                    <span className="text-[9px] text-mist flex items-center gap-1 font-mono mt-2">
-                      <Clock className="w-3 h-3" />
-                      {rel.readTime}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+      <section className="border-b border-line bg-brand-soft">
+        <Container className="pb-10 pt-8 sm:pb-14 lg:pb-16 lg:pt-10">
+          <Link
+            href="/insights"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            All insights
+          </Link>
+          <div className="mt-5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-content-secondary">
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-dark">
+                {article.category}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-4 w-4 text-content-muted" aria-hidden="true" />
+                {article.publishedAt}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4 text-content-muted" aria-hidden="true" />
+                {article.readTime}
+              </span>
             </div>
+            <h1 className="type-h1 mt-5 text-content">{article.title}</h1>
+            <p className="type-lead mt-5">{article.excerpt}</p>
           </div>
-        </aside>
-      </div>
-    </div>
+        </Container>
+      </section>
+
+      <section className="bg-white">
+        <Container className="section-y-tight">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+            <div className="min-w-0 max-w-3xl">
+              <div className="space-y-6 border-t border-line pt-8 text-[1.0625rem] leading-relaxed text-content-secondary">
+                {blocks.map((block, index) => {
+                  if (block.type === "h2") {
+                    return (
+                      <h2
+                        key={index}
+                        className="pt-2 text-2xl font-semibold tracking-[-0.02em] text-content"
+                      >
+                        {block.text}
+                      </h2>
+                    );
+                  }
+                  if (block.type === "h3") {
+                    return (
+                      <h3
+                        key={index}
+                        className="pt-1 text-xl font-semibold tracking-[-0.015em] text-content"
+                      >
+                        {block.text}
+                      </h3>
+                    );
+                  }
+                  if (block.type === "code") {
+                    return (
+                      <pre
+                        key={index}
+                        className="overflow-x-auto rounded-xl border border-line bg-surface-secondary p-4 font-mono text-sm leading-relaxed text-content"
+                      >
+                        <code>{block.text}</code>
+                      </pre>
+                    );
+                  }
+                  if (block.type === "list") {
+                    return (
+                      <ul key={index} className="space-y-2.5 pl-1">
+                        {block.items.map((item, itemIndex) => (
+                          <li key={itemIndex} className="flex items-start gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  return <p key={index}>{block.text}</p>;
+                })}
+              </div>
+
+              <div className="mt-12 rounded-2xl border border-line bg-surface-secondary p-6 sm:p-7">
+                <Eyebrow>Next step</Eyebrow>
+                <h2 className="mt-3 text-xl font-semibold tracking-[-0.015em] text-content">
+                  Have a problem worth solving?
+                </h2>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-content-secondary">
+                  Tell us what you are trying to build, fix or automate. We
+                  will reply with next steps and a scoped written proposal.
+                </p>
+                <Link
+                  href="/contact"
+                  className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-content px-5 text-sm font-semibold text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  Start a Project
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <aside className="lg:sticky lg:top-28 lg:h-fit" aria-label="Related insights">
+              <h2 className="text-base font-semibold text-content">
+                Related insights
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {relatedArticles.map((related) => (
+                  <li key={related.slug}>
+                    <Link
+                      href={`/insights/${related.slug}`}
+                      className="group block rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-300 ease-smooth hover:border-line-strong hover:shadow-soft-sm"
+                    >
+                      <span className="text-xs font-medium text-brand-dark">
+                        {related.category}
+                      </span>
+                      <span className="mt-1.5 block text-[0.9375rem] font-semibold leading-snug text-content group-hover:text-brand">
+                        {related.title}
+                      </span>
+                      <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-content-muted">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        {related.readTime}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/insights"
+                className="group mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+              >
+                View all insights
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
+                  aria-hidden="true"
+                />
+              </Link>
+            </aside>
+          </div>
+        </Container>
+      </section>
+
+      <FinalCTA
+        eyebrow="Start a project"
+        title="Let's build something useful."
+        description="Share the workflow, product idea or bottleneck. We will reply with clear next steps and a scoped written proposal."
+        primaryHref="/contact"
+      />
+    </article>
   );
 }

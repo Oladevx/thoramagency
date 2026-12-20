@@ -1,81 +1,90 @@
-import { articles } from "@/data/articles";
-import { ArrowRight, Clock, Calendar } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FinalCTA } from "@/components/FinalCTA";
+import { articles } from "@/data/articles";
 
-export const metadata = {
-  title: "Insights & Strategy — Thoram Group",
-  description: "In-depth guides, engineering breakdowns, and tactical strategies to scale pipelines, improve site conversions, and build automated infrastructure.",
+export const metadata: Metadata = {
+  title: "Insights — Engineering, Automation & Growth Notes",
+  description:
+    "Articles and practical guides from Thoram Group on software engineering, automation, CRM integration and digital growth.",
+  alternates: { canonical: "/insights" },
+  openGraph: {
+    title: "Insights — Thoram Group",
+    description:
+      "Articles and practical guides on software engineering, automation and growth.",
+    url: "/insights",
+  },
 };
 
 export default function InsightsPage() {
   return (
-    <div className="min-h-screen bg-void py-24 px-6 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-orange-500/5 blur-[120px] pointer-events-none" />
+    <>
+      <section className="border-b border-line bg-brand-soft">
+        <Container className="hero-pad">
+          <div className="max-w-3xl">
+            <Eyebrow>Insights</Eyebrow>
+            <h1 className="type-h1 mt-4 text-content">
+              Notes on building software that earns its place.
+            </h1>
+            <p className="type-lead mt-5">
+              Practical articles on engineering, automation and growth from the
+              Thoram Group team.
+            </p>
+          </div>
+        </Container>
+      </section>
 
-      {/* Navigation header */}
-      <div className="max-w-6xl mx-auto mb-16 flex items-center justify-between border-b border-steel/30 pb-6 relative z-10">
-        <Link href="/" className="font-display text-body-lg font-bold text-ice hover:text-orange-500 transition-colors">
-          Thoram<span className="text-orange-500">.</span>
-        </Link>
-        <Link href="/" className="text-body-sm text-frost hover:text-orange-500 transition-colors">
-          ← Back to site
-        </Link>
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Page Header */}
-        <div className="max-w-3xl mb-16">
-          <span className="eyebrow mb-3 block">RESOURCES & PERSPECTIVES</span>
-          <h1 className="font-display text-display-lg md:text-display-xl font-bold text-ice mb-4">
-            Insights & Strategy.
-          </h1>
-          <p className="text-body-md text-frost leading-relaxed">
-            In-depth guides, engineering breakdowns, and tactical strategies to scale pipelines, improve site conversions, and build automated infrastructure.
-          </p>
-        </div>
-
-        {/* Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((art) => (
-            <Link key={art.slug} href={`/insights/${art.slug}`} className="block h-full group">
-              <div className="h-full glass rounded-2xl p-6 border border-steel/60 hover:border-cyan-border/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between hover:shadow-glow/20">
-                <div>
-                  {/* Category & Date */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-caption px-2.5 py-1 rounded bg-cyan-glow border border-cyan-border/30 text-orange-500 font-mono">
-                      {art.category}
-                    </span>
-                    <span className="text-[10px] text-mist flex items-center gap-1 font-mono">
-                      <Calendar className="w-3 h-3" />
-                      {art.publishedAt}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-body-lg font-bold text-ice mb-3 group-hover:text-cyan-300 transition-colors duration-300 line-clamp-2 leading-snug">
-                    {art.title}
-                  </h3>
-
-                  <p className="text-body-xs md:text-body-sm text-frost leading-relaxed line-clamp-3">
-                    {art.excerpt}
-                  </p>
-                </div>
-
-                {/* Read time & Link CTA */}
-                <div className="mt-6 border-t border-steel/30 pt-4 flex items-center justify-between">
-                  <span className="text-body-xs text-mist flex items-center gap-1 font-mono">
-                    <Clock className="w-3.5 h-3.5" />
-                    {art.readTime}
+      <section className="bg-white">
+        <Container className="section-y-tight">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <article
+                key={article.slug}
+                className="group relative flex h-full flex-col rounded-2xl border border-line bg-white p-7 transition-[border-color,box-shadow,transform] duration-300 ease-smooth hover:-translate-y-1 hover:border-line-strong hover:shadow-soft-md"
+              >
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-content-muted">
+                  <span className="rounded-full bg-brand-soft px-2.5 py-1 font-medium text-brand-dark">
+                    {article.category}
                   </span>
-                  <span className="text-body-xs text-orange-500 font-mono flex items-center gap-0.5">
-                    Read Article <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <span>{article.publishedAt}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.readTime}</span>
                 </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+                <h2 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.015em] text-content">
+                  <Link
+                    href={`/insights/${article.slug}`}
+                    className="rounded-sm transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  >
+                    <span className="after:absolute after:inset-0 after:content-['']">
+                      {article.title}
+                    </span>
+                  </Link>
+                </h2>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-content-secondary">
+                  {article.excerpt}
+                </p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand">
+                  Read article
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <FinalCTA
+        eyebrow="Have a project in mind?"
+        title="Turn the idea into working software."
+        description="Tell us what you want to build, fix or automate. We will reply with next steps and a scoped written proposal."
+        primaryHref="/contact"
+      />
+    </>
   );
 }

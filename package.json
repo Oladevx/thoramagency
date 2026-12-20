@@ -6,13 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "firebase": "^11.2.0",
     "framer-motion": "^11.18.0",
+    "geist": "^1.10.0",
     "lucide-react": "^0.468.0",
     "next": "14.2.29",
     "react": "^18.3.1",

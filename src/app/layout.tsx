@@ -1,42 +1,70 @@
-import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { AuthProvider } from "@/context/AuthContext";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Thoram Group — Product Engineering & Technology Studio",
-  description:
-    "Thoram Group designs, builds, and scales high-performance digital products for businesses ready to move faster — from business systems and customer platforms to mobile applications and automation.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Thoram Group — Product Engineering & Technology Studio",
+    template: "%s | Thoram Group",
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: [
     "product engineering",
-    "product studio",
+    "technology studio",
     "business systems",
-    "SaaS engineering",
+    "customer platforms",
+    "SaaS development",
     "mobile app development",
-    "Flutter iOS Android",
-    "automation AI",
-    "system architecture",
+    "Flutter app development",
+    "AI automation",
+    "school management software",
+    "real estate CRM",
+    "Lagos software company",
+    "Nigeria software studio",
   ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   openGraph: {
-    title: "Thoram Group — Product Engineering & Technology Studio",
-    description:
-      "We build the software that moves businesses forward. From business systems and customer platforms to mobile apps and automation.",
     type: "website",
+    locale: "en_GB",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: "Thoram Group — Product Engineering & Technology Studio",
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/icon.png",
+        width: 512,
+        height: 512,
+        alt: "Thoram Group",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Thoram Group — Product Engineering & Technology Studio",
+    description: siteConfig.description,
+    images: ["/icon.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -44,10 +72,15 @@ export const metadata: Metadata = {
       { url: "/icon.png", type: "image/png", sizes: "512x512" },
       { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -56,13 +89,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${outfit.variable} ${inter.variable}`}>
-      <body className="font-body antialiased bg-white text-zinc-900 min-h-screen overflow-x-hidden flex flex-col justify-between">
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body
+        id="top"
+        className="flex min-h-screen flex-col overflow-x-hidden bg-surface font-sans text-content antialiased"
+      >
         <AuthProvider>
-          <Navbar />
-          <div className="flex-grow">{children}</div>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
-          <FloatingWhatsApp />
+          <WhatsAppButton />
         </AuthProvider>
       </body>
     </html>

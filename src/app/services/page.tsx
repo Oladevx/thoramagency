@@ -1,268 +1,365 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { LayoutGrid, Globe, Smartphone, Zap, Compass, Check, ArrowRight, ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Button } from "@/components/ui/Button";
+import { Accordion } from "@/components/ui/Accordion";
+import { ServiceIllustration } from "@/components/illustrations/ServiceIllustration";
+import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { FinalCTA } from "@/components/FinalCTA";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { servicesData, getServiceFaqs } from "@/data/services";
+import { getCaseStudiesForServiceSlugs } from "@/data/caseStudies";
+import { generalFaqs } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Services — Business Systems, Customer Platforms, Mobile & AI Automation",
+  description:
+    "Explore what Thoram Group builds: business systems, customer platforms and SaaS, mobile apps, AI and automation, and technical strategy. See how each engagement works, what you receive and related case studies.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services — Thoram Group",
+    description:
+      "Business systems, customer platforms, mobile apps, AI and automation, and technical strategy — scoped in writing and built around how your organisation works.",
+    url: "/services",
+  },
+};
+
+const capabilityCta: Record<string, string> = {
+  "business-systems": "Explore business systems",
+  "customer-platforms": "Explore customer platforms",
+  "mobile-products": "Explore mobile apps",
+  "automation-ai": "Explore AI & automation",
+  "strategy-architecture": "Explore strategy & architecture",
+};
+
+const navItems = servicesData.map((service) => ({
+  id: service.id,
+  label: service.navLabel,
+}));
 
 export default function ServicesPage() {
-  const capabilities = [
-    {
-      id: "business-systems",
-      icon: LayoutGrid,
-      pill: "Capability 01",
-      title: "Business Systems",
-      tagline: "Custom software that replaces fragmented spreadsheets and manual operations.",
-      description:
-        "We build operational software systems engineered around how your business actually functions. From multi-branch management portals and custom inventory engines to automated ERP workflows and role-based staff portals.",
-      deliverables: [
-        {
-          name: "Multi-Tenant Operational Portals",
-          desc: "Role-based dashboards with granular permission controls for management, staff, and accountants.",
-        },
-        {
-          name: "Automated Record & Calculation Engines",
-          desc: "Algorithmic computation systems that eliminate spreadsheet errors and automate complex operational math.",
-        },
-        {
-          name: "Database Consolidation & ERP Syncing",
-          desc: "Unifying fragmented legacy databases into a secure, high-uptime PostgreSQL backbone.",
-        },
-        {
-          name: "Digital Document & Certificate Verification",
-          desc: "Cryptographic QR-verified document generation to prevent forgery and streamline compliance.",
-        },
-      ],
-      tech: ["Next.js 14", "React", "TypeScript", "Node.js", "PostgreSQL", "Docker", "Tailwind CSS"],
-    },
-    {
-      id: "customer-platforms",
-      icon: Globe,
-      pill: "Capability 02",
-      title: "Customer Platforms & SaaS",
-      tagline: "High-performance web platforms designed to acquire, serve, and retain customers.",
-      description:
-        "We engineer full-stack web applications, subscription SaaS platforms, and customer-facing portals with extreme attention to conversion velocity, security, and sub-second page loads.",
-      deliverables: [
-        {
-          name: "Custom SaaS Subscription Architectures",
-          desc: "End-to-end customer self-service portals with automated recurring billing and account management.",
-        },
-        {
-          name: "High-Converting Digital Landing Experiences",
-          desc: "Speed-optimized web experiences engineered to convert inbound traffic into qualified leads.",
-        },
-        {
-          name: "Payment Gateway & Billing Infrastructure",
-          desc: "Seamless Paystack, Stripe, and bank transfer rails with automated webhook reconciliation.",
-        },
-        {
-          name: "Real-Time User & Admin Dashboards",
-          desc: "Interactive data analytics, activity feeds, and notification centers.",
-        },
-      ],
-      tech: ["Next.js 14", "TypeScript", "PostgreSQL", "Redis", "Paystack API", "Stripe", "Cloudflare"],
-    },
-    {
-      id: "mobile-products",
-      icon: Smartphone,
-      pill: "Capability 03",
-      title: "Mobile Products",
-      tagline: "Fast, reliable iOS and Android applications built for real-world usage.",
-      description:
-        "We build native-performance mobile applications using Flutter, delivering robust iOS and Android experiences from a single codebase. We handle everything from UX architecture to App Store & Google Play launch.",
-      deliverables: [
-        {
-          name: "Single-Codebase iOS & Android Compilation",
-          desc: "Fluid 60fps performance on both Apple App Store and Google Play without duplicate engineering overhead.",
-        },
-        {
-          name: "Offline-First Storage & Local Caching",
-          desc: "Reliable offline performance with background synchronization when network connectivity resumes.",
-        },
-        {
-          name: "Push Notifications & Device Integrations",
-          desc: "Targeted push messaging, biometrics, audio players, camera access, and background sync.",
-        },
-        {
-          name: "App Store Publishing & Release Management",
-          desc: "Complete handling of Apple and Google submission, review guidelines, and OTA updates.",
-        },
-      ],
-      tech: ["Flutter", "Dart", "SQLite / Isar", "Firebase Cloud Messaging", "Audio Engine", "REST / GraphQL"],
-    },
-    {
-      id: "automation-ai",
-      icon: Zap,
-      pill: "Capability 04",
-      title: "Automation & AI Workflows",
-      tagline: "Systems that reduce repetitive work and give your team immense operational leverage.",
-      description:
-        "We engineer automated workflows and AI execution layers that integrate directly into your communications, databases, and third-party tools. From instant WhatsApp lead routing to automated customer support.",
-      deliverables: [
-        {
-          name: "WhatsApp Cloud API & CRM Routing",
-          desc: "Instant 2-second lead handoffs from web forms to sales reps on WhatsApp with full context.",
-        },
-        {
-          name: "Automated Invoice & Collections Chasing",
-          desc: "Trigger-based payment reminders, digital receipt issuance, and automated ledger reconciliation.",
-        },
-        {
-          name: "Custom AI Knowledge Assistants",
-          desc: "Retrieval-augmented AI agents trained on private company documentation for instant support resolution.",
-        },
-        {
-          name: "Multi-System Webhook Orchestration",
-          desc: "Connecting disparate platforms into a unified automated data pipeline.",
-        },
-      ],
-      tech: ["Python", "Node.js", "WhatsApp Cloud API", "LangGraph", "Vector DBs", "Claude / OpenAI APIs"],
-    },
-    {
-      id: "strategy-architecture",
-      icon: Compass,
-      pill: "Capability 05",
-      title: "Product Strategy & Architecture",
-      tagline: "A clear technical and product roadmap before you spend heavily on development.",
-      description:
-        "Not sure what to build or how to build it? We analyze the commercial bottleneck, define the technical requirements, design the system architecture, and map out an executable development plan.",
-      deliverables: [
-        {
-          name: "Technical Architecture & System Design",
-          desc: "Comprehensive database schemas, API specs, infrastructure topologies, and security protocols.",
-        },
-        {
-          name: "Scoped Product Roadmap & Milestone Breakdown",
-          desc: "Fixed-cost, timeline-bound engineering milestones that prevent scope bloat and wasted capital.",
-        },
-        {
-          name: "Interactive Figma UX/UI Prototypes",
-          desc: "High-fidelity clickable designs ready for user validation and engineering handoff.",
-        },
-        {
-          name: "Build vs. Buy Evaluation",
-          desc: "Objective technical analysis on where custom engineering delivers competitive advantage.",
-        },
-      ],
-      tech: ["Figma", "System Architecture Diagrams", "PostgreSQL Schemas", "OpenAPI Specifications"],
-    },
-  ];
-
   return (
-    <div className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Page Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="pill-badge mb-3">What We Build</div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-900 mb-6">
-            Software engineered for{" "}
-            <span className="text-orange-600">commercial outcomes.</span>
-          </h1>
-          <p className="text-lg text-zinc-600 leading-relaxed max-w-2xl">
-            We design and build digital products around real business problems — not trends, templates, or unnecessary complexity.
-          </p>
-        </div>
+    <>
+      {/* Hero */}
+      <section className="border-b border-line bg-brand-soft">
+        <Container className="hero-pad">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+            <div className="max-w-2xl">
+              <Eyebrow>Services</Eyebrow>
+              <h1 className="type-h1 mt-4 text-content">
+                Software that solves the business problem, not just the brief.
+              </h1>
+              <p className="type-lead mt-5">
+                From one operational bottleneck to a complete customer
+                platform, we scope the work in plain business terms, build it
+                in visible milestones and hand over what you paid for.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Button href="/contact" size="lg" className="w-full sm:w-auto">
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button
+                  href="#business-systems"
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  <span>Explore services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
 
-        {/* Capabilities List */}
-        <div className="space-y-12 mb-24">
-          {capabilities.map((cap) => {
-            const Icon = cap.icon;
-            return (
-              <div
-                key={cap.id}
-                id={cap.id}
-                className="p-8 sm:p-12 rounded-3xl bg-white border border-zinc-900/[0.08] hover:border-zinc-900/[0.16] hover:shadow-lg hover:shadow-zinc-900/[0.04] transition-all duration-300"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-zinc-900/[0.04] border border-zinc-900/[0.08] text-orange-600 flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-semibold text-orange-600 uppercase tracking-wider">
-                        {cap.pill}
-                      </span>
+            <div className="min-w-0">
+              <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-soft-md sm:p-4">
+                <ServiceIllustration type="business-systems" />
+                <figcaption className="mt-3 px-1 text-xs leading-relaxed text-content-muted">
+                  Illustrative workflow: one operational system connecting
+                  enquiries, scheduling, billing and reporting.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Capability anchor navigation */}
+      <nav
+        aria-label="Services on this page"
+        className="sticky top-16 z-30 border-b border-line bg-white/[0.94] backdrop-blur-md lg:top-[68px]"
+      >
+        <Container className="no-scrollbar flex gap-1 overflow-x-auto py-2 sm:py-2.5">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm font-medium text-content-secondary transition-colors duration-200 hover:bg-surface-secondary hover:text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#faq"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm font-medium text-content-secondary transition-colors duration-200 hover:bg-surface-secondary hover:text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            FAQ
+          </a>
+        </Container>
+      </nav>
+
+      {/* Alternating service sections */}
+      {servicesData.map((service, index) => {
+        const flipped = index % 2 === 1;
+        const studies = getCaseStudiesForServiceSlugs(service.caseStudySlugs);
+        const faqs = getServiceFaqs(service);
+        const isSecondary = index % 2 === 1;
+
+        return (
+          <section
+            key={service.id}
+            id={service.id}
+            aria-labelledby={`${service.id}-heading`}
+            className={cn(
+              "scroll-mt-32 border-b border-line lg:scroll-mt-36",
+              isSecondary ? "bg-surface-secondary" : "bg-white"
+            )}
+          >
+            <Container className="section-y">
+              <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+                {/* Copy — first in the DOM so the h2 precedes every h3; positioned visually below the illustration on mobile */}
+                <div
+                  className={cn(
+                    "order-2 min-w-0",
+                    flipped ? "lg:order-1" : "lg:order-2"
+                  )}
+                >
+                  <Eyebrow>{service.eyebrow}</Eyebrow>
+                  <h2
+                    id={`${service.id}-heading`}
+                    className="type-h2 mt-4 text-content"
+                  >
+                    {service.title}
+                  </h2>
+                  <p className="type-lead mt-5">{service.tagline}</p>
+
+                  <div className="mt-7 space-y-5">
+                    <div className="border-l-2 border-line-strong pl-4">
+                      <h3 className="text-sm font-semibold text-content">
+                        The problem
+                      </h3>
+                      <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-content-secondary">
+                        {service.problem}
+                      </p>
                     </div>
-
-                    <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900">
-                      {cap.title}
-                    </h2>
-                    <p className="text-sm font-medium text-zinc-700">
-                      {cap.tagline}
-                    </p>
-                    <p className="text-sm text-zinc-500 leading-relaxed">
-                      {cap.description}
-                    </p>
-
-                    <div className="pt-2">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold block mb-2">
-                        Core Technologies:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cap.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-100 text-zinc-600 border border-zinc-200/60"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="border-l-2 border-brand pl-4">
+                      <h3 className="text-sm font-semibold text-brand-dark">
+                        How we approach it
+                      </h3>
+                      <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-content-secondary">
+                        {service.approach}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-7 bg-zinc-50/80 p-6 sm:p-8 rounded-2xl border border-zinc-900/[0.06] space-y-4">
-                    <span className="text-xs font-mono uppercase tracking-wider text-zinc-900 font-semibold block">
-                      Core Deliverables
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {cap.deliverables.map((del) => (
-                        <div
-                          key={del.name}
-                          className="p-4 rounded-xl bg-white border border-zinc-200/80 space-y-1.5"
-                        >
-                          <div className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
-                            <Check className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-                            <span>{del.name}</span>
-                          </div>
-                          <p className="text-xs text-zinc-500 leading-relaxed">
-                            {del.desc}
-                          </p>
-                        </div>
+                  <div className="mt-7">
+                    <h3 className="text-sm font-semibold text-content">
+                      What improves
+                    </h3>
+                    <ul className="mt-3 grid gap-2.5">
+                      {service.benefits.map((benefit) => (
+                        <li key={benefit} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success"
+                          >
+                            <Check
+                              className="h-3 w-3"
+                              strokeWidth={2.6}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="text-[0.9375rem] leading-relaxed text-content-secondary">
+                            {benefit}
+                          </span>
+                        </li>
                       ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Button
+                      href={`/contact?service=${service.id}`}
+                      variant="dark"
+                    >
+                      <span>Discuss your project</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                    <Link
+                      href={`/services/${service.id}`}
+                      className="group inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-brand transition-colors hover:text-brand-dark"
+                    >
+                      <span>{capabilityCta[service.id]}</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* Service-specific FAQs */}
+                  {faqs.length > 0 && (
+                    <div className="mt-9 border-t border-line pt-6">
+                      <h3 className="text-base font-semibold text-content">
+                        Common questions about {service.navLabel.toLowerCase()}
+                      </h3>
+                      <Accordion
+                        items={faqs.map((faq) => ({
+                          question: faq.question,
+                          answer: faq.answer,
+                        }))}
+                        className="mt-3"
+                      />
                     </div>
+                  )}
+                </div>
+
+                {/* Visual — first on mobile, alternating side on desktop */}
+                <div
+                  className={cn(
+                    "order-1 min-w-0",
+                    flipped ? "lg:order-2" : "lg:order-1"
+                  )}
+                >
+                  <div className="lg:sticky lg:top-40">
+                    <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-soft-sm sm:p-4">
+                      <ServiceIllustration type={service.illustration} />
+                    </figure>
+
+                    {/* Deliverables & technical detail */}
+                    <details className="group mt-4 rounded-2xl border border-line bg-white">
+                      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-[0.9375rem] font-semibold text-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+                        <span>What you receive &amp; how it is built</span>
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-content-muted transition-transform duration-200 ease-smooth group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="border-t border-line px-5 pb-6 pt-5">
+                        <h3 className="text-sm font-semibold text-content">
+                          Typical deliverables
+                        </h3>
+                        <ul className="mt-3 space-y-3">
+                          {service.deliverables.map((deliverable) => (
+                            <li
+                              key={deliverable.name}
+                              className="flex items-start gap-2.5"
+                            >
+                              <Check
+                                className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                                aria-hidden="true"
+                              />
+                              <div>
+                                <p className="text-sm font-medium text-content">
+                                  {deliverable.name}
+                                </p>
+                                <p className="mt-0.5 text-sm leading-relaxed text-content-secondary">
+                                  {deliverable.description}
+                                </p>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <h3 className="mt-6 text-sm font-semibold text-content">
+                          Technology
+                        </h3>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {service.tech.map((item) => (
+                            <li
+                              key={item}
+                              className="rounded-full border border-line bg-surface-secondary px-3 py-1.5 font-mono text-xs font-medium text-content-secondary"
+                            >
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+
+                        {service.technicalNotes.length > 0 && (
+                          <>
+                            <h3 className="mt-6 text-sm font-semibold text-content">
+                              Engineering notes
+                            </h3>
+                            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-content-secondary">
+                              {service.technicalNotes.map((note) => (
+                                <li key={note} className="flex items-start gap-2">
+                                  <span
+                                    aria-hidden="true"
+                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60"
+                                  />
+                                  <span>{note}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                      </div>
+                    </details>
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Bottom CTA */}
-        <div className="p-10 sm:p-14 rounded-3xl bg-[#F8F8F6] border border-zinc-200/80 text-center max-w-3xl mx-auto space-y-6">
-          <div className="pill-badge">Start a Project</div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900">
-            Have a product worth building?
-          </h2>
-          <p className="text-zinc-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-            Tell us what you're trying to build, fix, or automate. We'll assess the problem, tell you what it will take, what it should cost, and give you a clear path forward.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link href="/contact" className="btn-solid text-sm">
-              <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="https://wa.me/2349067914511?text=Hello%20Thoram%20Group,"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost text-sm"
-            >
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+              {/* Related case studies */}
+              {studies.length > 0 && (
+                <div className="mt-14 border-t border-line pt-10">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <Eyebrow>Related work</Eyebrow>
+                      <h3 className="type-h3 mt-3 text-content">
+                        See this capability in practice.
+                      </h3>
+                    </div>
+                    <Link
+                      href="/case-studies"
+                      className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold text-brand transition-colors hover:text-brand-dark"
+                    >
+                      <span>All case studies</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:translate-x-[3px]"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                  <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {studies.slice(0, 3).map((study) => (
+                      <CaseStudyCard key={study.slug} study={study} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </Container>
+          </section>
+        );
+      })}
+
+      {/* Shared FAQ */}
+      <FAQSection
+        tone="secondary"
+        items={generalFaqs}
+        eyebrow="Services FAQ"
+        title="Questions before you brief us."
+        description="How engagements are scoped, priced, owned and supported. If your question is not covered, ask us directly."
+      />
+
+      <FinalCTA
+        eyebrow="Start a project"
+        title="Tell us where the business is stuck."
+        description="Share the workflow, system or customer journey that needs to change. We will tell you which service fits, what it involves and what it should cost — in writing."
+        primaryHref="/contact"
+      />
+    </>
   );
 }

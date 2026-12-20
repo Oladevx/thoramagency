@@ -299,6 +299,28 @@ export async function createCRMLead(
   return newLead;
 }
 
+/**
+ * Read-only check used by the public enquiry form to report honestly whether
+ * a lead saved locally also reached the Supabase table. Never mutates data.
+ */
+export async function checkLeadSynced(id: string): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/crm_leads?id=eq.${encodeURIComponent(id)}&select=id`,
+      {
+        method: "GET",
+        headers: supabaseHeaders(),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return false;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.some((row) => row && row.id === id);
+  } catch {
+    return false;
+  }
+}
+
 export async function updateLeadStatus(id: string, newStatus: LeadStatus): Promise<void> {
   const now = new Date().toISOString();
   const leads = getLocalLeads();
